@@ -1107,7 +1107,7 @@ html body .portada .sub,html body .reflexion{max-width:74ch}
       <p class="rot">Escribir</p>
       <h3 class="t">Brief del proyecto</h3>
       <div id="briefForm" style="display:grid;gap:10px"></div>
-      <div class="acc"><button class="btn primario" type="button" id="briefBtn">Descargar el brief (.docx)</button><button class="btn" type="button" id="briefFill">Traer la síntesis de la revisión</button></div>
+      <div class="acc"><button class="btn primario" type="button" id="briefBtn">Descargar el brief (.docx)</button><button class="btn primario" type="button" id="integralBtn">Descargar informe integral (.docx)</button><button class="btn" type="button" id="briefFill">Traer la síntesis de la revisión</button></div>
       <p class="estado" id="briefEstado" role="status"></p>
     </div>
     <div class="tj azul">
@@ -1667,6 +1667,40 @@ $("#briefBtn").addEventListener("click",async()=>{const d=await lib("docx");if(!
   BRIEF.forEach(([k,l])=>{const v=(bst[k]||"").trim();ch.push(new d.Paragraph({children:[new d.TextRun({text:l,bold:true,size:24,color:"1B44CC"})],spacing:{before:200,after:80}}));ch.push(para(d,v));if(!v)falt.push(l)});
   if(falt.length){ch.push(new d.Paragraph({children:[new d.TextRun({text:"Lista de tareas ([FALTA])",bold:true,size:24,color:"141821"})],spacing:{before:240,after:80}}));falt.forEach(f=>ch.push(new d.Paragraph({text:f,bullet:{level:0}})))}
   save(await d.Packer.toBlob(docOf(d,ch,false)),"Brief_del_proyecto.docx");$("#briefEstado").textContent=falt.length?`Brief descargado con ${falt.length} ${falt.length>1?"secciones":"sección"} en [FALTA].`:"Brief descargado."});
+$("#integralBtn").addEventListener("click",async()=>{
+  $("#briefEstado").textContent="Preparando informe integral…";
+  const d=await lib("docx");if(!d){$("#briefEstado").textContent="No se pudo cargar el generador de Word.";return}
+  const M=load("libro-prompts-matriz-v1",{}),CR=load("libro-cronograma-v1",{}),PR=load("libro-presupuesto-v1",{});
+  const nom=M.nombre||$("#nombre").value.trim()||$("#rslNombre").value.trim();
+  const hoy=new Date().toLocaleDateString("es-CO",{dateStyle:"long"});
+  const ch=[head(d,"Informe integral del proyecto de investigación"),sub(d,(M.titulo?M.titulo+" · ":"")+(nom?nom+" · ":"")+hoy)];
+  // 1. Revisión de literatura (Paso 3)
+  ch.push(h2(d,"1. Revisión de literatura (Paso 3)"));
+  const N=nums();
+  ch.push(kv(d,[["Tipo de revisión",S.tipo],["Pregunta de revisión",S.pregunta],["Registros PRISMA",`${N.db+N.otras} identificados · ${N.cr} cribados · ${N.inc} incluidos`],["Síntesis",S.sintesis],["Vacío identificado",S.hueco],["Decisión sobre el vacío",S.huecoDec]]));
+  const B=(S.busq||[]).filter(r=>r.some(F));
+  if(B.length){ch.push(new d.Paragraph({children:[new d.TextRun({text:"Bases de datos y búsquedas",bold:true,size:22})],spacing:{before:160,after:80}}));ch.push(table(d,[hdrRow(d,["Base","Fecha","Cadena","Filtros","Registros"],16),...B.map(r=>new d.TableRow({children:r.map(x=>cell(d,x||"—",{size:16}))}))]))}
+  const E=(S.ev||[]).filter(r=>EVC.some(([k])=>F(r[k])));
+  if(E.length){ch.push(new d.Paragraph({children:[new d.TextRun({text:"Fuentes seleccionadas (tabla de evidencia)",bold:true,size:22})],spacing:{before:160,after:80}}));ch.push(table(d,[hdrRow(d,EVC.map(c=>c[1]),16),...E.map(r=>new d.TableRow({children:EVC.map(([k])=>cell(d,r[k]||"—",{size:16}))}))]))}
+  // 2. Matriz de coherencia (Pasos 2 y 4)
+  ch.push(h2(d,"2. Objeto, pregunta, objetivos y matriz de coherencia (Pasos 2 y 4)"));
+  ch.push(kv(d,[["Objeto de estudio",M.objeto],["Categorías o conceptos",M.categorias],["Pregunta de investigación",M.pregunta],["Objetivo general",M.og],["Población / selección",M.poblacion],["Ruta metodológica",[M.paradigma,M.enfoque,M.tipoest,M.metodo,M.diseno,M.analisis].filter(F).join(" · ")],["Consideraciones éticas",M.etica],["Referencias metodológicas",M.refs]]));
+  const oes=(M.oes||[]).filter(o=>o&&(F(o.t)||F(o.tec)||F(o.ins)));
+  if(oes.length){ch.push(new d.Paragraph({children:[new d.TextRun({text:"Objetivos específicos, técnicas e instrumentos",bold:true,size:22})],spacing:{before:160,after:80}}));ch.push(table(d,[hdrRow(d,["#","Objetivo específico","Técnica","Instrumento"],16),...oes.map((o,i)=>new d.TableRow({children:[cell(d,String(i+1),{size:16}),cell(d,o.t||"—",{size:16}),cell(d,o.tec||"—",{size:16}),cell(d,o.ins||"—",{size:16})]}))]))}
+  if(F(M.critica)||F(M.jurado))ch.push(kv(d,[["Jurado crítico / revisión",M.critica||M.jurado]]));
+  // 3. Cronograma y Presupuesto (Pasos 5 y 5b)
+  const acts=Array.isArray(CR.acts)?CR.acts:[];const items=Array.isArray(PR.items)?PR.items:[];
+  if(acts.length||items.length){
+    ch.push(h2(d,"3. Cronograma y presupuesto MinCiencias (Pasos 5 y 5b)"));
+    if(acts.length)ch.push(table(d,[hdrRow(d,["Actividad","Responsable","Inicio","Duración (meses)","Producto"],16),...acts.map(a=>new d.TableRow({children:[cell(d,a.nombre||"—",{size:16}),cell(d,a.resp||"—",{size:16}),cell(d,"Mes "+a.ini,{size:16}),cell(d,String(a.dur||1),{size:16}),cell(d,a.prod||"—",{size:16})]}))]));
+    if(items.length){const tot=items.reduce((s,it)=>s+(+it.cant||0)*(+it.vu||0),0);ch.push(new d.Paragraph({children:[new d.TextRun({text:`Presupuesto: ${items.length} rubros · Total estimado: $${tot.toLocaleString("es-CO")} COP`,bold:true,size:22})],spacing:{before:160,after:80}}))}
+  }
+  // 4. Brief ejecutivo (Paso 6)
+  ch.push(h2(d,"4. Síntesis ejecutiva (Brief)"));
+  BRIEF.forEach(([k,l])=>{ch.push(new d.Paragraph({children:[new d.TextRun({text:l,bold:true,size:22,color:"1B44CC"})],spacing:{before:140,after:60}}));ch.push(para(d,(bst[k]||"").trim()))});
+  save(await d.Packer.toBlob(docOf(d,ch,true)),`Informe_integral_proyecto_${today()}.docx`);
+  $("#briefEstado").textContent="Informe integral descargado con revisión de literatura y matriz.";
+});
 $("#copyEng").addEventListener("click",()=>copyText($("#copyEng"),$("#engPrompt").textContent));
 
 /* ---------- Entradas (IndexedDB) ---------- */
