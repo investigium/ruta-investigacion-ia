@@ -620,6 +620,7 @@ html body .portada .sub,html body .reflexion{max-width:74ch}
     <li class="ap"><a href="https://elverchaparrolab.wordpress.com/" title="Volver a elverchaparrolab.wordpress.com">← Sitio principal</a></li>
     <li class="ap"><a href="#sistema">Archivos</a></li>
     <li class="ap"><a href="#comentarios">Contacto</a></li>
+    <li class="ap"><button type="button" class="ayuda-btn" id="abrirAyudaVoz" aria-haspopup="dialog" aria-controls="modalAyudaVoz" aria-expanded="false">Ayuda y voz</button></li>
   </ul>
 </div></nav>
 <nav class="tabbar" aria-label="Navegación principal">
@@ -2057,6 +2058,104 @@ $c("calAnt").addEventListener("click",()=>{ver=new Date(ver.getFullYear(),ver.ge
 $c("calSig").addEventListener("click",()=>{ver=new Date(ver.getFullYear(),ver.getMonth()+1,1);pinta()});
 $c("calVolver").addEventListener("click",()=>{ver=new Date(hoy.getFullYear(),hoy.getMonth(),1);pinta()});
 pinta()}}
+</script>
+<style>
+.ayuda-btn{font:inherit;font-size:.86rem;font-weight:700;color:#1f4e79;background:#eef5fc;border:1px solid #9ab9d9;border-radius:999px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.ayuda-btn:hover,.ayuda-btn:focus-visible{background:#1f4e79;color:#fff;outline:3px solid #1f4e79;outline-offset:2px}
+.ayuda-modal[hidden]{display:none}
+.ayuda-modal{position:fixed;inset:0;z-index:90;background:rgba(15,23,34,.62);display:flex;align-items:center;justify-content:center;padding:16px}
+.ayuda-caja{background:#fff;color:#14202b;max-width:720px;width:100%;max-height:88vh;overflow:auto;border-radius:14px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.28);border:2px solid #1f4e79}
+.ayuda-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #dde3ea;padding-bottom:12px;margin-bottom:14px}
+.ayuda-head h2{margin:0;font-size:1.35rem}
+.ayuda-voz{background:#f4f8fc;border:1px solid #c9d9ea;border-radius:10px;padding:14px;margin-bottom:16px}
+.ayuda-controles{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.ayuda-controles button,.ayuda-controles select{font:inherit;font-size:.92rem;font-weight:600;padding:8px 12px;border-radius:8px;border:1px solid #9ab9d9;background:#fff;color:#14202b;cursor:pointer}
+.ayuda-controles button.prim{background:#1f4e79;color:#fff;border-color:#1f4e79}
+.ayuda-controles button:focus-visible,.ayuda-controles select:focus-visible,.ayuda-caja .btn-cerrar:focus-visible{outline:3px solid #1f4e79;outline-offset:2px}
+.ayuda-estado{margin:10px 0 0;font-size:.9rem;font-weight:600;color:#1f4e79}
+.ayuda-manual h3{margin:16px 0 6px;font-size:1.05rem;color:#1f4e79}
+.ayuda-manual ul,.ayuda-manual ol{margin:6px 0 12px 20px;line-height:1.55}
+.ayuda-manual li{margin-bottom:4px}
+</style>
+<div class="ayuda-modal" id="modalAyudaVoz" hidden>
+  <div class="ayuda-caja" role="dialog" aria-modal="true" aria-labelledby="ayudaVozTit">
+    <div class="ayuda-head">
+      <h2 id="ayudaVozTit">Manual de ayuda e instructivo de voz (accesible)</h2>
+      <button type="button" class="btn btn-cerrar" id="cerrarAyudaVoz" aria-label="Cerrar manual de ayuda">Cerrar (Esc)</button>
+    </div>
+    <div class="ayuda-voz" role="region" aria-label="Controles de lectura por voz">
+      <p style="margin:0"><strong>Instructivo de voz para personas con discapacidad visual:</strong> puedes escuchar la guía completa de la aplicación o leer la pantalla actual. Compatible con lectores de pantalla (NVDA, JAWS y VoiceOver).</p>
+      <div class="ayuda-controles">
+        <button type="button" class="prim" id="vozLeerTodo">▶ Escuchar instructivo completo</button>
+        <button type="button" id="vozLeerPantalla">🔊 Leer pantalla actual</button>
+        <button type="button" id="vozPausar">⏸ Pausar</button>
+        <button type="button" id="vozDetener">⏹ Detener</button>
+        <label for="vozVel" style="font-size:.88rem;font-weight:600">Velocidad:
+          <select id="vozVel"><option value="0.85">0.85× Lento</option><option value="1" selected>1.0× Normal</option><option value="1.25">1.25× Rápido</option><option value="1.5">1.5× Muy rápido</option></select>
+        </label>
+      </div>
+      <p class="ayuda-estado" id="vozEstado" role="status" aria-live="polite">Voz lista. Atajo de teclado: Alt + H para abrir o cerrar este manual.</p>
+    </div>
+    <div class="ayuda-manual" id="ayudaManualTexto">
+      <h3>1. Navegación por teclado y lector de pantalla</h3>
+      <ul>
+        <li><strong>Saltar o abrir este manual:</strong> presiona <strong>Alt + H</strong> en cualquier momento, o selecciona el botón <em>Ayuda y voz</em> en la barra superior.</li>
+        <li><strong>Avanzar entre botones, enlaces y campos:</strong> usa la tecla <strong>Tab</strong> (y <strong>Shift + Tab</strong> para retroceder). Presiona <strong>Enter</strong> o <strong>Espacio</strong> para activar un botón.</li>
+        <li><strong>Cerrar ventanas o listas desplegadas:</strong> presiona <strong>Escape</strong>.</li>
+      </ul>
+      <h3>2. Recorrido de la aplicación paso a paso</h3>
+      <ol>
+        <li><strong>Paso 0 · Prompts y agentes:</strong> guía inicial para redactar instrucciones claras sin inventar fuentes.</li>
+        <li><strong>Paso 1 · Conocer el proceso:</strong> explica las etapas de una investigación.</li>
+        <li><strong>Paso 2 · Matriz de coherencia:</strong> fichas guiadas para definir objeto, pregunta, objetivos, técnicas, población y análisis.</li>
+        <li><strong>Paso 3 · Revisar la literatura:</strong> taller de revisión sistemática y diagrama PRISMA.</li>
+        <li><strong>Paso 4 · Mapa del proyecto:</strong> flujograma que señala campos vacíos o sin conexión.</li>
+        <li><strong>Paso 5 · Cronograma:</strong> diagrama de Gantt mes a mes inspirado en MinCiencias.</li>
+        <li><strong>Paso 5b · Presupuesto (MinCiencias):</strong> rubros financiables (personal, equipos, software, materiales, salidas de campo, publicaciones) y contrapartidas con cálculo automático.</li>
+        <li><strong>Paso 6 · Resumen y Paso 7 · Evaluación:</strong> documento síntesis y rúbrica de coherencia.</li>
+      </ol>
+      <h3>3. Guardado y descargas</h3>
+      <ul>
+        <li>Toda tu información se guarda localmente en este navegador, sin enviarse a servidores externos.</li>
+        <li>En cada herramienta puedes descargar archivos en <strong>Word (.docx)</strong>, <strong>Excel (.csv)</strong> y respaldos <strong>(.json)</strong> con la fecha del día.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  const btnAbrir=document.getElementById("abrirAyudaVoz"),modal=document.getElementById("modalAyudaVoz"),btnCerrar=document.getElementById("cerrarAyudaVoz");
+  const btnTodo=document.getElementById("vozLeerTodo"),btnPant=document.getElementById("vozLeerPantalla"),btnPausa=document.getElementById("vozPausar"),btnStop=document.getElementById("vozDetener"),selVel=document.getElementById("vozVel"),est=document.getElementById("vozEstado");
+  if(!btnAbrir||!modal)return;
+  const soporta="speechSynthesis" in window && typeof SpeechSynthesisUtterance!=="undefined";
+  let ultimoFoco=null;
+  function anunciar(t){est.textContent=t}
+  function detenerVoz(){if(soporta){window.speechSynthesis.cancel();btnPausa.textContent="⏸ Pausar"}}
+  function hablar(texto,etiqueta){
+    if(!soporta){anunciar("Tu navegador no incluye síntesis de voz automática; puedes recorrer el manual completo con tu lector de pantalla.");return}
+    window.speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(texto);
+    u.lang="es-CO";
+    u.rate=parseFloat(selVel.value)||1;
+    const voces=window.speechSynthesis.getVoices();
+    const vozEs=voces.find(v=>/^es/i.test(v.lang));
+    if(vozEs)u.voice=vozEs;
+    u.onstart=()=>anunciar("Reproduciendo: "+etiqueta);
+    u.onend=()=>{btnPausa.textContent="⏸ Pausar";anunciar("Lectura finalizada.")};
+    u.onerror=()=>anunciar("No se pudo reproducir la voz en este navegador.");
+    window.speechSynthesis.speak(u);
+  }
+  function abrir(){ultimoFoco=document.activeElement;modal.hidden=false;btnAbrir.setAttribute("aria-expanded","true");btnTodo.focus()}
+  function cerrar(){detenerVoz();modal.hidden=true;btnAbrir.setAttribute("aria-expanded","false");if(ultimoFoco&&ultimoFoco.focus)ultimoFoco.focus()}
+  btnAbrir.addEventListener("click",abrir);
+  btnCerrar.addEventListener("click",cerrar);
+  modal.addEventListener("click",e=>{if(e.target===modal)cerrar()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal.hidden)cerrar();if(e.altKey&&(e.key==="h"||e.key==="H")){e.preventDefault();modal.hidden?abrir():cerrar()}});
+  btnTodo.addEventListener("click",()=>{const txt="Manual de ayuda e instructivo de voz de la Ruta de investigación con IA. "+document.getElementById("ayudaManualTexto").innerText;hablar(txt,"instructivo completo")});
+  btnPant.addEventListener("click",()=>{const act=document.querySelector("main section.activa, main section:not([hidden])")||document.querySelector("main");const txt=act?act.innerText.slice(0,3500):"No hay sección visible.";hablar(txt,"pantalla actual")});
+  btnPausa.addEventListener("click",()=>{if(!soporta)return;if(window.speechSynthesis.paused){window.speechSynthesis.resume();btnPausa.textContent="⏸ Pausar";anunciar("Lectura reanudada.")}else if(window.speechSynthesis.speaking){window.speechSynthesis.pause();btnPausa.textContent="▶ Reanudar";anunciar("Lectura en pausa.")}});
+  btnStop.addEventListener("click",()=>{detenerVoz();anunciar("Lectura detenida.")});
+})();
 </script>
 <script src="identidad/barra.js" defer></script></body>
 </html>
