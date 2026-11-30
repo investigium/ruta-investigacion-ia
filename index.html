@@ -2205,10 +2205,11 @@ pinta()}}
   function extraerBloques(raiz){
     if(!raiz)return[];
     const res=[],vistos=new Set();
-    raiz.querySelectorAll("h1,h2,h3,p,li").forEach(el=>{
-      if(el.closest("button,.btn,.actions,.acc,nav,.tabbar,.hoja,.ayuda-modal,.voz-mini,svg,pre,code,form,input,select,textarea,[hidden],.sr,.redes-ini,.apoyo-pie"))return;
+    const enModal=!!raiz.closest(".ayuda-modal");
+    raiz.querySelectorAll("h1,h2,h3,h4,p,li,dt,dd,blockquote,figcaption").forEach(el=>{
+      if(el.closest("button,.btn,.actions,.acc,nav,.tabbar,.hoja,.voz-mini,svg,pre,code,form,input,select,textarea,[hidden],.sr,.redes-ini,.apoyo-pie"+(enModal?"":",.ayuda-modal")))return;
       if(el.offsetParent===null&&getComputedStyle(el).position!=="fixed")return;
-      if(el.querySelector("h1,h2,h3,p,li"))return;
+      if(el.querySelector("h1,h2,h3,h4,p,li"))return;
       const clone=el.cloneNode(true);
       clone.querySelectorAll("button,.btn,svg,.pr-n,.pr-ir,.pr-e").forEach(x=>x.remove());
       const txt=limpiarTexto(clone.textContent);

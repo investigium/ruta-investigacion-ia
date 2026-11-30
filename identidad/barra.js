@@ -60,6 +60,71 @@
   });
  }
  montar();
- /* Quartz cambia de página sin recargar: volver a montar tras cada navegación. */
- document.addEventListener('nav', montar);
+  /* Quartz cambia de página sin recargar: volver a montar tras cada navegación. */
+  document.addEventListener('nav', montar);
+
+  /* Manual de ayuda e instructivo de voz accesible en español latinoamericano (para páginas sin modal propio, ej. Paso 0). */
+  function montarAyudaVoz() {
+    if (document.getElementById('abrirAyudaVoz')) return;
+    var navIn = document.querySelector('nav.top .wrap, nav.top .nav-in');
+    if (!navIn) return;
+    var st = document.createElement('style');
+    st.textContent = '.ayuda-btn{font:inherit;font-size:.86rem;font-weight:700;color:#1f4e79;background:#eef5fc;border:1px solid #9ab9d9;border-radius:999px;padding:6px 12px;cursor:pointer;white-space:nowrap;order:4}.ayuda-btn:hover,.ayuda-btn:focus-visible{background:#1f4e79;color:#fff;outline:3px solid #1f4e79;outline-offset:2px}.ayuda-modal[hidden]{display:none}.ayuda-modal{position:fixed;inset:0;z-index:90;background:rgba(15,23,34,.62);display:flex;align-items:center;justify-content:center;padding:16px}.ayuda-caja{background:#fff;color:#14202b;max-width:720px;width:100%;max-height:88vh;overflow:auto;border-radius:14px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.28);border:2px solid #1f4e79}.ayuda-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #dde3ea;padding-bottom:12px;margin-bottom:14px}.ayuda-head h2{margin:0;font-size:1.35rem}.ayuda-voz{background:#f4f8fc;border:1px solid #c9d9ea;border-radius:10px;padding:14px;margin-bottom:16px}.ayuda-controles{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.ayuda-controles button,.ayuda-controles select{font:inherit;font-size:.92rem;font-weight:600;padding:8px 12px;border-radius:8px;border:1px solid #9ab9d9;background:#fff;color:#14202b;cursor:pointer}.ayuda-controles button.prim{background:#1f4e79;color:#fff;border-color:#1f4e79}.ayuda-estado{margin:10px 0 0;font-size:.9rem;font-weight:600;color:#1f4e79}.voz-leyendo{outline:3px solid #1f4e79!important;outline-offset:4px;background:#eef5fc!important;border-radius:6px}.voz-mini[hidden]{display:none}.voz-mini{position:fixed;left:16px;bottom:16px;z-index:88;display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#14202b;color:#fff;padding:10px 14px;border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.28);max-width:calc(100vw - 32px);font-size:.88rem}.voz-mini button{font:inherit;font-weight:700;padding:6px 10px;border-radius:8px;border:1px solid #6fa3d2;background:#1f4e79;color:#fff;cursor:pointer}';
+    document.head.appendChild(st);
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'ayuda-btn'; btn.id = 'abrirAyudaVoz';
+    btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-controls', 'modalAyudaVoz'); btn.setAttribute('aria-expanded', 'false');
+    btn.textContent = 'Ayuda y voz';
+    var idi = navIn.querySelector('.idioma');
+    if (idi) idi.insertAdjacentElement('afterend', btn); else navIn.appendChild(btn);
+
+    var wrap = document.createElement('div');
+    wrap.innerHTML = '<div class="voz-mini" id="vozMini" hidden role="region" aria-label="Control de lectura en curso"><span id="vozMiniTxt">Leyendo…</span><button type="button" id="vozMiniPausa">⏸ Pausar</button><button type="button" id="vozMiniStop">⏹ Detener</button><button type="button" id="vozMiniAyuda">Manual</button></div><div class="ayuda-modal" id="modalAyudaVoz" hidden><div class="ayuda-caja" role="dialog" aria-modal="true" aria-labelledby="ayudaVozTit"><div class="ayuda-head"><h2 id="ayudaVozTit">Manual de ayuda e instructivo de voz (accesible)</h2><button type="button" class="btn btn-cerrar" id="cerrarAyudaVoz">Cerrar (Esc)</button></div><div class="ayuda-voz"><p style="margin:0"><strong>Instructivo de voz en español latinoamericano:</strong> narra únicamente el contenido explicativo (sin botones ni símbolos) y desplaza la página automáticamente.</p><div class="ayuda-controles"><button type="button" class="prim" id="vozLeerTodo">▶ Escuchar instructivo completo</button><button type="button" id="vozLeerPantalla">🔊 Recorrer y leer esta pantalla</button><button type="button" id="vozPausar">⏸ Pausar</button><button type="button" id="vozDetener">⏹ Detener</button><label for="vozVel" style="font-size:.88rem;font-weight:600">Velocidad:<select id="vozVel"><option value="0.88">0.88× Pausado</option><option value="0.98" selected>1.0× Natural</option><option value="1.15">1.15× Ágil</option></select></label><label for="vozSel" style="font-size:.88rem;font-weight:600">Voz:<select id="vozSel"><option value="">Automática (español latinoamericano)</option></select></label></div><p class="ayuda-estado" id="vozEstado" role="status" aria-live="polite">Voz lista. Atajo: Alt + H.</p></div><div class="ayuda-manual" id="ayudaManualTexto"><h3>Paso 0, Prompts, loops y agentes de IA</h3><p>En esta página aprendes a formular instrucciones claras para la IA, organizar flujos repetitivos y usar plantillas sin inventar referencias ni entregar datos sensibles.</p><p>Usa el botón Recorrer y leer esta pantalla para escuchar y desplazarte por toda la guía paso a paso, o navega con Tab, Enter y Escape.</p></div></div></div>';
+    document.body.appendChild(wrap);
+
+    var modal = document.getElementById('modalAyudaVoz'), btnCerrar = document.getElementById('cerrarAyudaVoz'), btnTodo = document.getElementById('vozLeerTodo'), btnPant = document.getElementById('vozLeerPantalla'), btnPausa = document.getElementById('vozPausar'), btnStop = document.getElementById('vozDetener'), selVel = document.getElementById('vozVel'), selVoz = document.getElementById('vozSel'), est = document.getElementById('vozEstado'), mini = document.getElementById('vozMini'), miniTxt = document.getElementById('vozMiniTxt'), miniPausa = document.getElementById('vozMiniPausa'), miniStop = document.getElementById('vozMiniStop'), miniAyuda = document.getElementById('vozMiniAyuda');
+    var soporta = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+    var ultimoFoco = null, cola = [], idx = 0, activo = false, elActual = null;
+    function anunciar(t) { est.textContent = t; miniTxt.textContent = t; }
+    function limpiarMarca() { if (elActual) { elActual.classList.remove('voz-leyendo'); elActual = null; } }
+    function puntajeVoz(v) { var l = (v.lang || '').toLowerCase(), n = (v.name || '').toLowerCase(); if (!l.startsWith('es')) return -999; var p = 0; if (/es-(co|mx|419|us|ar|cl|pe|ve|ec)/.test(l)) p += 60; if (l === 'es-es' || /spain|españa|jorge|m[oó]nica|marisol|conchita|enrique/.test(n)) p -= 100; if (/natural|neural|online|google|enhanced|premium/.test(n)) p += 35; if (/paulina|sabina|dalia|salom[eé]|gonzalo|juan|diego|sof[ií]a|camila|paloma|valentina|ximena/.test(n)) p += 25; return p; }
+    function poblarVoces() { if (!soporta) return; var vs = window.speechSynthesis.getVoices().filter(function (v) { return /^es/i.test(v.lang); }).sort(function (a, b) { return puntajeVoz(b) - puntajeVoz(a); }); selVoz.innerHTML = '<option value="">Automática (español latinoamericano)</option>' + vs.map(function (v) { return '<option value="' + v.name + '">' + v.name + ' (' + v.lang + ')</option>'; }).join(''); }
+    if (soporta) { poblarVoces(); window.speechSynthesis.onvoiceschanged = poblarVoces; }
+    function elegirVoz() { if (!soporta) return null; var vs = window.speechSynthesis.getVoices().filter(function (v) { return /^es/i.test(v.lang); }); if (selVoz.value) { var m = vs.find(function (v) { return v.name === selVoz.value; }); if (m) return m; } return vs.sort(function (a, b) { return puntajeVoz(b) - puntajeVoz(a); })[0] || null; }
+    function limpiarTexto(t) { return String(t || '').replace(/[↗→←•|▶⏸⏹🔊]/g, ' ').replace(/\s+/g, ' ').trim(); }
+    function extraerBloques(raiz) {
+      if (!raiz) return []; var res = [], vistos = new Set();
+      var enModal = !!raiz.closest('.ayuda-modal');
+      raiz.querySelectorAll('h1,h2,h3,h4,p,li,dt,dd,blockquote,figcaption').forEach(function (el) {
+        if (el.closest('button,.btn,.actions,.acc,nav,.tabbar,.barra-movil,.hoja,.voz-mini,svg,pre,code,form,input,select,textarea,[hidden],.sr' + (enModal ? '' : ',.ayuda-modal'))) return;
+        if (el.offsetParent === null && getComputedStyle(el).position !== 'fixed') return;
+        if (el.querySelector('h1,h2,h3,h4,p,li')) return;
+        var clone = el.cloneNode(true); clone.querySelectorAll('button,.btn,svg,.n,.pr-n,.pr-ir,.pr-e').forEach(function (x) { x.remove(); });
+        var txt = limpiarTexto(clone.textContent); if (txt.length < 6 || vistos.has(txt)) return; vistos.add(txt); res.push({ el: el, txt: txt });
+      }); return res;
+    }
+    function detenerVoz() { activo = false; cola = []; idx = 0; limpiarMarca(); mini.hidden = true; if (soporta) window.speechSynthesis.cancel(); btnPausa.textContent = '⏸ Pausar'; miniPausa.textContent = '⏸ Pausar'; }
+    function siguiente(conScroll) {
+      if (!activo || idx >= cola.length) { limpiarMarca(); activo = false; mini.hidden = true; btnPausa.textContent = '⏸ Pausar'; miniPausa.textContent = '⏸ Pausar'; anunciar('Lectura finalizada.'); return; }
+      var item = cola[idx], u = new SpeechSynthesisUtterance(item.txt), v = elegirVoz();
+      if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = 'es-CO'; }
+      u.rate = parseFloat(selVel.value) || 0.98; u.pitch = 1;
+      u.onstart = function () { limpiarMarca(); if (item.el) { elActual = item.el; elActual.classList.add('voz-leyendo'); if (conScroll) elActual.scrollIntoView({ behavior: 'smooth', block: 'center' }); } anunciar('Leyendo bloque ' + (idx + 1) + ' de ' + cola.length + '…'); };
+      u.onend = function () { if (!activo) return; idx++; siguiente(conScroll); };
+      u.onerror = function () { if (!activo) return; idx++; siguiente(conScroll); };
+      window.speechSynthesis.speak(u);
+    }
+    function iniciarCola(items, conScroll) { if (!soporta) { anunciar('Tu navegador no incluye síntesis de voz automática.'); return; } if (!items.length) { anunciar('No hay contenido explicativo visible para leer.'); return; } detenerVoz(); cola = items; idx = 0; activo = true; if (conScroll) { modal.hidden = true; btn.setAttribute('aria-expanded', 'false'); mini.hidden = false; } siguiente(conScroll); }
+    function abrir() { ultimoFoco = document.activeElement; modal.hidden = false; btn.setAttribute('aria-expanded', 'true'); btnTodo.focus(); }
+    function cerrar() { detenerVoz(); modal.hidden = true; btn.setAttribute('aria-expanded', 'false'); if (ultimoFoco && ultimoFoco.focus) ultimoFoco.focus(); }
+    btn.addEventListener('click', abrir); btnCerrar.addEventListener('click', cerrar); miniAyuda.addEventListener('click', function () { detenerVoz(); abrir(); });
+    modal.addEventListener('click', function (e) { if (e.target === modal) cerrar(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) cerrar(); if (e.altKey && (e.key === 'h' || e.key === 'H')) { e.preventDefault(); modal.hidden ? abrir() : cerrar(); } });
+    btnTodo.addEventListener('click', function () { iniciarCola(extraerBloques(document.getElementById('ayudaManualTexto')), false); });
+    btnPant.addEventListener('click', function () { var r = document.querySelector('main section.activa, main section.bloque.activa, main') || document.body; iniciarCola(extraerBloques(r), true); });
+    function togglePausa() { if (!soporta) return; if (window.speechSynthesis.paused) { window.speechSynthesis.resume(); btnPausa.textContent = '⏸ Pausar'; miniPausa.textContent = '⏸ Pausar'; anunciar('Lectura reanudada.'); } else if (window.speechSynthesis.speaking) { window.speechSynthesis.pause(); btnPausa.textContent = '▶ Reanudar'; miniPausa.textContent = '▶ Reanudar'; anunciar('Lectura en pausa.'); } }
+    btnPausa.addEventListener('click', togglePausa); miniPausa.addEventListener('click', togglePausa);
+    btnStop.addEventListener('click', function () { detenerVoz(); anunciar('Lectura detenida.'); }); miniStop.addEventListener('click', function () { detenerVoz(); anunciar('Lectura detenida.'); });
+  }
+  montarAyudaVoz();
 })();
