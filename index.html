@@ -480,10 +480,10 @@ html body nav.top .brand b{display:block;font-family:var(--f-display,Georgia,ser
 html body nav.top .brand small{display:block;font-size:.75rem;line-height:1.25;color:var(--pv-muted);font-weight:500}
 html body nav.top .pv-save{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;color:var(--pv-ok);background:var(--pv-ok-soft);border-radius:999px;padding:4px 10px;white-space:nowrap}
 html body nav.top .pv-save svg{width:13px;height:13px}
-html body nav.top ul{order:9;flex-basis:100%;display:flex;flex-wrap:nowrap!important;gap:4px;overflow-x:auto;margin:0;padding:4px 0 10px;list-style:none;scrollbar-width:none;border:0}
+html body nav.top ul{order:9;flex-basis:100%;display:flex;flex-wrap:wrap!important;gap:4px 6px;overflow-x:visible;margin:0;padding:4px 0 10px;list-style:none;border:0}
 html body nav.top ul::-webkit-scrollbar{display:none}
 html body nav.top ul li{margin:0;flex:none}
-html body nav.top ul a{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:.94rem;font-weight:500;color:var(--pv-text);white-space:nowrap;text-decoration:none;min-height:40px;background:none;border:0}
+html body nav.top ul a{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:.89rem;font-weight:500;color:var(--pv-text);white-space:nowrap;text-decoration:none;min-height:36px;background:none;border:0}
 html body nav.top ul a:has(b){padding-left:6px}
 html body nav.top ul a b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:700;background:var(--pv-panel);color:var(--pv-ink);flex:none;margin:0}
 html body nav.top ul a:hover{background:var(--pv-panel);color:var(--pv-ink)}
@@ -1699,8 +1699,8 @@ $("#integralBtn").addEventListener("click",async()=>{
   if(B.length){ch.push(new d.Paragraph({children:[new d.TextRun({text:"Bases de datos y búsquedas",bold:true,size:22})],spacing:{before:160,after:80}}));ch.push(table(d,[hdrRow(d,["Base","Fecha","Cadena","Filtros","Registros"],16),...B.map(r=>new d.TableRow({children:r.map(x=>cell(d,x||"—",{size:16}))}))]))}
   const E=(S.ev||[]).filter(r=>EVC.some(([k])=>F(r[k])));
   if(E.length){ch.push(new d.Paragraph({children:[new d.TextRun({text:"Fuentes seleccionadas (tabla de evidencia)",bold:true,size:22})],spacing:{before:160,after:80}}));ch.push(table(d,[hdrRow(d,EVC.map(c=>c[1]),16),...E.map(r=>new d.TableRow({children:EVC.map(([k])=>cell(d,r[k]||"—",{size:16}))}))]))}
-  // 2. Matriz de coherencia (Pasos 2 y 4)
-  ch.push(h2(d,"2. Objeto, pregunta, objetivos y matriz de coherencia (Pasos 2 y 4)"));
+  // 2. Matriz de coherencia (Pasos 1 y 3)
+  ch.push(h2(d,"2. Objeto, pregunta, objetivos y matriz de coherencia (Pasos 1 y 3)"));
   ch.push(kv(d,[["Objeto de estudio",M.objeto],["Categorías o conceptos",M.categorias],["Pregunta de investigación",M.pregunta],["Objetivo general",M.og],["Población / selección",M.poblacion],["Ruta metodológica",[M.paradigma,M.enfoque,M.tipoest,M.metodo,M.diseno,M.analisis].filter(F).join(" · ")],["Consideraciones éticas",M.etica],["Referencias metodológicas",M.refs]]));
   const oes=(M.oes||[]).filter(o=>o&&(F(o.t)||F(o.tec)||F(o.ins)));
   if(oes.length){ch.push(new d.Paragraph({children:[new d.TextRun({text:"Objetivos específicos, técnicas e instrumentos",bold:true,size:22})],spacing:{before:160,after:80}}));ch.push(table(d,[hdrRow(d,["#","Objetivo específico","Técnica","Instrumento"],16),...oes.map((o,i)=>new d.TableRow({children:[cell(d,String(i+1),{size:16}),cell(d,o.t||"—",{size:16}),cell(d,o.tec||"—",{size:16}),cell(d,o.ins||"—",{size:16})]}))]))}
@@ -1890,7 +1890,7 @@ b.addEventListener("click",()=>{let hay=false;try{const v=JSON.parse(localStorag
   const main=document.querySelector("main");if(!main)return;
   const secs=[...main.querySelectorAll(":scope>section.bloque")];
   const LB="https://investigium.github.io/libro-prompts-matriz/";
-  const RUTA=[{u:LB,t:"Construir la matriz de coherencia"},{id:"rsl"},{u:LB+"#mapa",t:"Ajustar la matriz con el mapa"},{u:LB+"#cronograma",t:"Planear el cronograma"},{u:LB+"#presupuesto",t:"Planear el presupuesto"},{id:"engranaje"},{id:"rubrica"}];
+  const RUTA=[{n:"1",u:LB,t:"Construir la matriz de coherencia"},{n:"2",id:"rsl"},{n:"3",u:LB+"#mapa",t:"Ajustar la matriz con el mapa"},{n:"4a",u:LB+"#cronograma",t:"Planear el cronograma"},{n:"4b",u:LB+"#presupuesto",t:"Planear el presupuesto"},{n:"5",id:"engranaje"},{n:"6",id:"rubrica"}];
   const APOYO=["sistema","entradas","salidas","reglas"];
   const nombre=id=>{const s=document.getElementById(id);const h=s&&s.querySelector("h2");return h?h.textContent.trim():id};
   document.body.classList.add("app");
@@ -1903,9 +1903,9 @@ b.addEventListener("click",()=>{let hay=false;try{const v=JSON.parse(localStorag
     sec.prepend(top);
     const enlace=(x,cl,et)=>x.id?`<a class="pn ${cl}" href="#${x.id}"><small>${et}</small>${nombre(x.id)}</a>`:`<a class="pn ${cl} ext" href="${x.u}"><small>${et}</small>${x.t}</a>`;
     const r=RUTA.findIndex(x=>x.id===sec.id),k=APOYO.indexOf(sec.id);
-    if(r>-1){top.insertAdjacentHTML("beforeend",`<span class="ruta-paso">Paso ${r+1} de ${RUTA.length}</span>`);
+    if(r>-1){top.insertAdjacentHTML("beforeend",`<span class="ruta-paso">Paso ${RUTA[r].n} de 6</span>`);
       const pie=document.createElement("nav");pie.className="wrap pasos-nav";pie.setAttribute("aria-label","Paso anterior y siguiente");
-      pie.innerHTML=(r>0?enlace(RUTA[r-1],"ant","Paso "+r):'<a class="pn ant" href="#inicio"><small>Volver</small>Su recorrido</a>')+(r<RUTA.length-1?enlace(RUTA[r+1],"sig","Paso "+(r+2)):'<a class="pn sig" href="#inicio"><small>Terminó el recorrido</small>Volver al inicio</a>');
+      pie.innerHTML=(r>0?enlace(RUTA[r-1],"ant","Paso "+RUTA[r-1].n):'<a class="pn ant" href="#inicio"><small>Volver</small>Su recorrido</a>')+(r<RUTA.length-1?enlace(RUTA[r+1],"sig","Paso "+RUTA[r+1].n):'<a class="pn sig" href="#inicio"><small>Terminó el recorrido</small>Volver al inicio</a>');
       sec.appendChild(pie)}
     else if(k>-1){const pie=document.createElement("nav");pie.className="wrap pasos-nav";pie.setAttribute("aria-label","Herramientas de apoyo");
       const ant=APOYO[k-1],sig=APOYO[k+1];
