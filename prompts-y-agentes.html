@@ -342,13 +342,14 @@ html body .portada .sub,html body .reflexion{max-width:74ch}
   <ul>
     <li><a href="./">Inicio</a></li>
     <li><a href="prompts-y-agentes.html" aria-current="page"><b data-n="0">0</b> Prompts</a></li>
-    <li><a href="https://investigium.github.io/libro-prompts-matriz/"><b data-n="1">1</b> Matriz ↗</a></li>
-    <li><a href="./#rsl"><b data-n="2">2</b> Literatura</a></li>
-    <li><a href="https://investigium.github.io/libro-prompts-matriz/#mapa"><b data-n="3">3</b> Mapa ↗</a></li>
-    <li><a href="https://investigium.github.io/libro-prompts-matriz/#cronograma"><b data-n="4a">4a</b> Cronograma ↗</a></li>
-    <li><a href="https://investigium.github.io/libro-prompts-matriz/#presupuesto"><b data-n="4b">4b</b> Presupuesto ↗</a></li>
-    <li><a href="./#engranaje"><b data-n="5">5</b> Resumen</a></li>
-    <li><a href="./#rubrica"><b data-n="6">6</b> Evaluación</a></li>
+    <li><a href="https://investigium.github.io/libro-prompts-matriz/#kit"><b data-n="1">1</b> Preparar ↗</a></li>
+    <li><a href="https://investigium.github.io/libro-prompts-matriz/#que-es"><b data-n="2">2</b> Matriz ↗</a></li>
+    <li><a href="./#rsl"><b data-n="3">3</b> Literatura</a></li>
+    <li><a href="https://investigium.github.io/libro-prompts-matriz/#mapa"><b data-n="4">4</b> Mapa ↗</a></li>
+    <li><a href="https://investigium.github.io/libro-prompts-matriz/#cronograma"><b data-n="5a">5a</b> Cronograma ↗</a></li>
+    <li><a href="https://investigium.github.io/libro-prompts-matriz/#presupuesto"><b data-n="5b">5b</b> Presupuesto ↗</a></li>
+    <li><a href="./#engranaje"><b data-n="6">6</b> Resumen</a></li>
+    <li><a href="./#rubrica"><b data-n="7">7</b> Evaluación</a></li>
     <li class="ap"><a href="https://elverchaparro.com/" title="Volver a elverchaparrolab.wordpress.com">← Sitio principal</a></li>
     <li class="ap"><a href="./#sistema">Archivos</a></li>
     <li class="ap"><a href="./#comentarios">Contacto</a></li>
@@ -1025,7 +1026,7 @@ vistas.forEach((s,i)=>{
   let html="";
   if(i>0)html+='<a class="ant" href="#'+ids[i-1]+'"><small>← Anterior</small>'+nombre(ids[i-1])+'</a>';
   if(i<ids.length-1)html+='<a class="sig" href="#'+ids[i+1]+'"><small>Siguiente →</small>'+(i===0?"Empezar: ":"")+nombre(ids[i+1])+'</a>';
-  else html+='<a class="sig" href="https://investigium.github.io/libro-prompts-matriz/"><small>Continúe en la Ruta →</small>Paso 1 · Construir la matriz de coherencia</a>';
+  else html+='<a class="sig" href="https://investigium.github.io/libro-prompts-matriz/#kit"><small>Continúe en la Ruta →</small>Paso 1 · Preparar el proyecto e idea inicial</a>';
   pg.innerHTML=html;w.append(pg);
 });
 const links=[...document.querySelectorAll("nav.indice a")];
