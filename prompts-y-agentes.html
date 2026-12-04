@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="ec-rediseno">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -249,7 +249,7 @@ body.app section.vista.on{display:block}
 .progreso{font-size:.82rem;color:var(--muted);margin:0 0 10px}
 @media (max-width:600px){.paginador{grid-template-columns:1fr}.paginador a.sig{grid-column:1}}
 @media print{body.app section.vista{display:block!important}.paginador,.progreso{display:none}header.top,.copiar,.mapa{display:none}section.bloque{padding:24px 0}}
-/* ===== Capa de diseño «Partes a la vista» (común a Ruta, Paso 0 y Matriz) ===== */
+/* ===== Capa de diseño “Partes a la vista” (común a Ruta, Paso 0 y Matriz) ===== */
 :root{--p0:#1F4E79;--p1:#2B6693;--p2:#7A4FB0;--p3:#9A6210;--p4:#1B7499;--p5:#A23B5D;--p6:#4A5866;--p7:#1D7A52;--pv-ink:#14202B;--pv-text:#3D4A5C;--pv-muted:#56637A;--pv-line:#DDE3EA;--pv-panel:#F4F6F9;--pv-brand:#1F4E79;--pv-brand-soft:#EAF1F8;--pv-ok:#1D7A52;--pv-ok-soft:#E6F3EC}
 html body nav.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--pv-line);box-shadow:none}
 html body nav.top>.wrap,html body nav.top>.nav-in{max-width:1200px;margin:0 auto;padding:8px 24px 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
@@ -334,7 +334,7 @@ html body .portada .sub,html body .reflexion{max-width:74ch}
 .pv-tag.pv-min{background:#E6F3EC!important;color:#1D7A52!important}.pv-min-nota{margin:18px 0 0;color:var(--pv-text,#3D4A5C)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pv-tag.pv-min{background:rgba(45,212,191,.16)!important;color:#9ee6c8!important;border:1px solid rgba(158,230,200,.28)}:root:not([data-theme="light"]) .pv-min-nota{color:#cbd5e1}}
 </style>
-<link id="ec-identidad-css" data-tema="auto" rel="stylesheet" href="identidad/identidad.css"></head>
+<link id="ec-identidad-css" data-tema="auto" rel="stylesheet" href="identidad/identidad.css"><link rel="stylesheet" href="identidad/rediseno.css?v=20261204"></head>
 <body><div class="ec-identidad"><a class="ec-marca" href="https://elverchaparro.com/"><img src="identidad/logo.svg" alt="">Elver Chaparro Cardozo</a><nav aria-label="Ecosistema de Elver Chaparro"><a href="https://elverchaparro.com/#laboratorios">Laboratorios</a><a href="https://elverchaparro.com/">Sitio principal</a></nav></div>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 
@@ -401,14 +401,14 @@ html body .portada .sub,html body .reflexion{max-width:74ch}
 
   <h3>Dos tipos de prompt</h3>
   <div class="rejilla">
-    <div class="tarjeta"><span class="num">Prompt de usuario</span><h4>Lo que usted escribe en cada turno</h4><p>La petición concreta: «Revise la coherencia entre mi pregunta y mis objetivos».</p></div>
-    <div class="tarjeta"><span class="num">Prompt de sistema o instrucciones fijas</span><h4>Las reglas que valen para toda la conversación</h4><p>El rol, el contexto permanente y las reglas de integridad. En las herramientas aparece como «instrucciones personalizadas», «proyecto» o «Gem». Es la base de un agente.</p></div>
+    <div class="tarjeta"><span class="num">Prompt de usuario</span><h4>Lo que usted escribe en cada turno</h4><p>La petición concreta: “Revise la coherencia entre mi pregunta y mis objetivos”.</p></div>
+    <div class="tarjeta"><span class="num">Prompt de sistema o instrucciones fijas</span><h4>Las reglas que valen para toda la conversación</h4><p>El rol, el contexto permanente y las reglas de integridad. En las herramientas aparece como “instrucciones personalizadas”, “proyecto” o “Gem”. Es la base de un agente.</p></div>
   </div>
 
   <h3>Un ejemplo: el mismo pedido, dos prompts</h3>
   <div class="versus">
-    <div class="mal"><h4>Prompt débil</h4><p>«Hazme el planteamiento del problema sobre la IA y la escritura.»</p><p class="por">No dice para qué nivel, con qué enfoque ni con qué fuentes. La IA llenará los vacíos con generalidades y, posiblemente, con citas que no existen.</p></div>
-    <div class="bien"><h4>Prompt preciso</h4><p>«Soy estudiante de maestría en educación. Mi pregunta es: ¿cómo transforma el uso de IA generativa los procesos creativos de escritura académica en estudiantes de posgrado? A partir de los tres resúmenes que pego abajo, señale qué vacío comparten y qué no han estudiado. No agregue fuentes distintas a las que le doy. Responda en una tabla: estudio, hallazgo, lo que no aborda.»</p><p class="por">Delimita la tarea, entrega los insumos, prohíbe inventar y fija un formato que usted puede verificar.</p></div>
+    <div class="mal"><h4>Prompt débil</h4><p>“Hazme el planteamiento del problema sobre la IA y la escritura.”</p><p class="por">No dice para qué nivel, con qué enfoque ni con qué fuentes. La IA llenará los vacíos con generalidades y, posiblemente, con citas que no existen.</p></div>
+    <div class="bien"><h4>Prompt preciso</h4><p>“Soy estudiante de maestría en educación. Mi pregunta es: ¿cómo transforma el uso de IA generativa los procesos creativos de escritura académica en estudiantes de posgrado? A partir de los tres resúmenes que pego abajo, señale qué vacío comparten y qué no han estudiado. No agregue fuentes distintas a las que le doy. Responda en una tabla: estudio, hallazgo, lo que no aborda.”</p><p class="por">Delimita la tarea, entrega los insumos, prohíbe inventar y fija un formato que usted puede verificar.</p></div>
   </div>
   <p>Observe que el segundo prompt no le pide a la IA que escriba el planteamiento por usted: le pide un análisis que usted luego usa para escribirlo. Esa diferencia es la que sostiene la autoría.</p>
   <div class="nota"><p><b>Para practicar:</b> la herramienta <a href="https://investigium.github.io/libro-prompts-matriz/">Matriz de coherencia</a> tiene un prompt listo para cada parte de su matriz. Empiece por la <a href="https://investigium.github.io/libro-prompts-matriz/#ficha0">Ficha 0</a>, que son las instrucciones fijas de su IA: la base de un agente.</p></div>
@@ -419,7 +419,7 @@ html body .portada .sub,html body .reflexion{max-width:74ch}
   <span class="eb">2 · Concepto</span>
   <h2>Qué es un loop</h2>
   <div class="def">Un loop (bucle o ciclo iterativo) es la repetición de un mismo ciclo, producir, evaluar y corregir, hasta que el resultado cumple un criterio o se alcanza un límite definido de antemano.</div>
-  <p>Casi nadie obtiene la respuesta útil en el primer intento, y los modelos tampoco. Por eso el trabajo con IA es iterativo. Lo importante es que el ciclo tenga una <b>meta</b>, un <b>criterio para evaluar</b> cada vuelta y una <b>condición de parada</b>; sin ellos, el loop se convierte en pedir «mejóralo» sin fin.</p>
+  <p>Casi nadie obtiene la respuesta útil en el primer intento, y los modelos tampoco. Por eso el trabajo con IA es iterativo. Lo importante es que el ciclo tenga una <b>meta</b>, un <b>criterio para evaluar</b> cada vuelta y una <b>condición de parada</b>; sin ellos, el loop se convierte en pedir “mejóralo” sin fin.</p>
 
   <h3>Tres loops que usted encontrará</h3>
   <div class="rejilla">
@@ -466,7 +466,7 @@ html body .portada .sub,html body .reflexion{max-width:74ch}
     <figcaption id="capLoop">El loop agéntico. Cada vuelta deja un registro; el ciclo termina cuando se cumple la meta o se alcanza el límite, y el resultado pasa por su revisión antes de usarse.</figcaption>
   </figure>
 
-  <div class="nota"><p><b>Para su proyecto:</b> antes de iniciar cualquier loop, escriba en una línea qué cuenta como «terminado». Por ejemplo: «la tabla tiene 15 estudios con DOI verificado» o «el objetivo general tiene un solo verbo y corresponde a la pregunta». Ese criterio es el que usted y la IA usan para decidir si dar otra vuelta.</p></div>
+  <div class="nota"><p><b>Para su proyecto:</b> antes de iniciar cualquier loop, escriba en una línea qué cuenta como “terminado”. Por ejemplo: “la tabla tiene 15 estudios con DOI verificado” o “el objetivo general tiene un solo verbo y corresponde a la pregunta”. Ese criterio es el que usted y la IA usan para decidir si dar otra vuelta.</p></div>
 </div></div></section>
 
 <!-- 3 AGÉNTICA -->
@@ -483,7 +483,7 @@ html body .portada .sub,html body .reflexion{max-width:74ch}
     <tbody>
       <tr><td>Prompt único</td><td>Usted, en cada mensaje</td><td>Pedir tres alternativas de pregunta de investigación</td><td>Tareas cortas y acotadas</td></tr>
       <tr><td>Flujo de trabajo (cadena de prompts)</td><td>Usted, de antemano: los pasos están fijos</td><td>Paso 1 extraer datos de cada resumen → paso 2 tabular → paso 3 señalar vacíos</td><td>Tareas repetibles con pasos conocidos; da previsibilidad</td></tr>
-      <tr><td>Agente</td><td>El modelo, dentro de los límites que usted fija</td><td>«Construya una tabla de evidencia sobre X con estudios 2019–2025 y verifique cada DOI»</td><td>Tareas abiertas cuyo camino no se puede prever</td></tr>
+      <tr><td>Agente</td><td>El modelo, dentro de los límites que usted fija</td><td>“Construya una tabla de evidencia sobre X con estudios 2019–2025 y verifique cada DOI”</td><td>Tareas abiertas cuyo camino no se puede prever</td></tr>
     </tbody>
   </table></div>
   <p>Anthropic llama sistemas agénticos a ambos, flujos y agentes, pero los distingue: en los flujos el código o la persona predefine el recorrido; en los agentes el modelo dirige su propio proceso y el uso de herramientas. Su recomendación es empezar por lo más simple y agregar autonomía solo cuando se justifica <span class="cita">(Anthropic, 2024)</span>. En una tesis, eso significa: use flujos para lo que puede prever y reserve los agentes para búsquedas o tareas exploratorias, siempre con puntos de revisión.</p>
@@ -555,7 +555,7 @@ html body .portada .sub,html body .reflexion{max-width:74ch}
   <h2>Ingeniería de prompts para investigación académica</h2>
   <div class="def">La ingeniería de prompts es la práctica de diseñar, probar y refinar prompts para obtener de un modelo de lenguaje resultados útiles para una tarea.
     <small>Meskó (2023); Giray (2023).</small></div>
-  <p>En investigación académica tiene un matiz: el objetivo no es que la IA «escriba mejor», sino que produzca resultados <b>trazables y verificables</b> que usted pueda evaluar, citar y defender ante un jurado. Por eso se trabaja como un método: se diseña, se prueba, se ajusta y se registra.</p>
+  <p>En investigación académica tiene un matiz: el objetivo no es que la IA “escriba mejor”, sino que produzca resultados <b>trazables y verificables</b> que usted pueda evaluar, citar y defender ante un jurado. Por eso se trabaja como un método: se diseña, se prueba, se ajusta y se registra.</p>
 
   <h3>Cinco principios: el marco CLEAR</h3>
   <p>Lo (2023) propone cinco principios para redactar prompts en contextos académicos:</p>
@@ -575,7 +575,7 @@ html body .portada .sub,html body .reflexion{max-width:74ch}
       <tr><td>Con ejemplos</td><td>Incluir uno o varios modelos de la salida esperada (few-shot)</td><td>Extraer datos de estudios con el mismo formato de su tabla de evidencia</td></tr>
       <tr><td>Razonamiento paso a paso</td><td>Pedir los pasos intermedios antes de la conclusión (cadena de pensamiento; Wei et al., 2022)</td><td>Evaluar si un estudio cumple los criterios de inclusión, criterio por criterio</td></tr>
       <tr><td>Descomposición y encadenamiento</td><td>Dividir una tarea grande en prompts sucesivos; la salida de uno es la entrada del siguiente</td><td>Protocolo → cadena de búsqueda → cribado → síntesis</td></tr>
-      <tr><td>Rol</td><td>Asignar una perspectiva experta</td><td>«Actúe como jurado de tesis» para revisar la coherencia</td></tr>
+      <tr><td>Rol</td><td>Asignar una perspectiva experta</td><td>“Actúe como jurado de tesis” para revisar la coherencia</td></tr>
       <tr><td>Delimitadores y etiquetas</td><td>Separar instrucciones de materiales con etiquetas como &lt;documento&gt;</td><td>Evitar que la IA confunda su borrador con sus instrucciones</td></tr>
       <tr><td>Autocrítica</td><td>Pedir que revise su respuesta con criterios dados y la corrija (Madaan et al., 2023)</td><td>Revisar una matriz contra los ocho criterios de coherencia</td></tr>
     </tbody>
@@ -639,7 +639,7 @@ html body .portada .sub,html body .reflexion{max-width:74ch}
   <p>Agregue este párrafo al final de sus prompts importantes. El registro que hace la IA le ayuda a completar el suyo, pero no lo reemplaza: la decisión y la razón las escribe usted.</p>
   <div class="plantilla">
     <div class="cab"><span>Bloque de registro para pegar al final del prompt</span><button class="copiar" type="button" data-copiar="tplRegistro">Copiar para su IA</button></div>
-<pre id="tplRegistro">Al final de tu respuesta agrega un bloque llamado «Registro» con:
+<pre id="tplRegistro">Al final de tu respuesta agrega un bloque llamado “Registro” con:
 1. La tarea que entendiste, en una línea.
 2. Los insumos que usaste (solo los que te entregué).
 3. Los supuestos que hiciste.
@@ -667,11 +667,11 @@ No agregues fuentes que no estén en los insumos.</pre>
   <ol class="pasos">
     <li><b>Defina el producto antes de escribir.</b>¿Qué quiere tener al final: una tabla, tres alternativas, una lista de problemas? Si no puede describirlo, la IA tampoco.</li>
     <li><b>Dé el contexto mínimo suficiente.</b>Nivel, tema, pregunta y enfoque. Lo que un colega necesitaría saber para ayudarle.</li>
-    <li><b>Escriba una sola tarea con un verbo concreto.</b>Proponga, compare, extraiga, evalúe, señale. Evite «ayúdame con».</li>
+    <li><b>Escriba una sola tarea con un verbo concreto.</b>Proponga, compare, extraiga, evalúe, señale. Evite “ayúdame con”.</li>
     <li><b>Separe los insumos con etiquetas.</b>Pegue el texto dentro de &lt;documento&gt; … &lt;/documento&gt; para que no se mezcle con la instrucción.</li>
     <li><b>Ponga las restricciones de integridad.</b>No inventar fuentes, trabajar solo con los insumos, marcar [FALTA].</li>
     <li><b>Fije el formato de salida.</b>Columnas de la tabla, extensión, idioma, registro.</li>
-    <li><b>Pruebe, evalúe y ajuste.</b>Lea la respuesta contra su criterio de «terminado». Corrija el prompt, no solo la respuesta, y guarde la versión que funcionó.</li>
+    <li><b>Pruebe, evalúe y ajuste.</b>Lea la respuesta contra su criterio de “terminado”. Corrija el prompt, no solo la respuesta, y guarde la versión que funcionó.</li>
   </ol>
 
   <div class="plantilla">
@@ -686,7 +686,7 @@ Pregunta de investigación: [pregunta].
 Enfoque: [cualitativo / cuantitativo / mixto].
 
 # TAREA
-[Un verbo + un producto: p. ej., «Compare los tres estudios y señale qué vacío comparten»].
+[Un verbo + un producto: p. ej., “Compare los tres estudios y señale qué vacío comparten”].
 
 # INSUMOS
 &lt;documento&gt;
@@ -744,7 +744,7 @@ Al final, un párrafo de máximo 80 palabras sobre la coherencia del conjunto.</
   <h2>Cómo se redacta un agente</h2>
   <p class="intro">Redactar un agente es escribir sus instrucciones de sistema: el documento que gobierna todas sus vueltas del loop. En la práctica, se pega en el espacio de instrucciones de un asistente personalizado (un proyecto, un GPT o un Gem, según la herramienta) junto con los archivos del proyecto, o en una herramienta con modo agente que pueda buscar y leer por su cuenta.</p>
   <ol class="pasos">
-    <li><b>Escriba una meta verificable.</b>No «ayúdeme con la revisión», sino «una tabla con los estudios empíricos 2019–2025 que cumplan estos criterios, cada uno con DOI comprobado».</li>
+    <li><b>Escriba una meta verificable.</b>No “ayúdeme con la revisión”, sino “una tabla con los estudios empíricos 2019–2025 que cumplan estos criterios, cada uno con DOI comprobado”.</li>
     <li><b>Entréguele el conocimiento fijo.</b>Pregunta, criterios de inclusión y exclusión, bases autorizadas y los archivos que puede consultar.</li>
     <li><b>Liste las herramientas permitidas y las prohibidas.</b>Un agente solo debe poder hacer lo que la tarea necesita.</li>
     <li><b>Describa el ciclo.</b>Qué hace en cada vuelta y qué registra.</li>
@@ -757,7 +757,7 @@ Al final, un párrafo de máximo 80 palabras sobre la coherencia del conjunto.</
   <div class="plantilla">
     <div class="cab"><span>Plantilla de instrucciones para un agente de investigación</span><button class="copiar" type="button" data-copiar="tplAgente">Copiar para su IA</button></div>
 <pre id="tplAgente"># PROPÓSITO
-Usted es el asistente de investigación del proyecto «[título]».
+Usted es el asistente de investigación del proyecto “[título]”.
 Su meta es: [meta verificable, p. ej., construir una tabla de evidencia con estudios empíricos publicados entre 2019 y 2025 sobre [tema]].
 Esta tabla servirá para [para qué: el capítulo de antecedentes].
 
@@ -1084,17 +1084,17 @@ document.getElementById("tCopiar").addEventListener("click",async()=>{
 const COL=["#2b6693","#7a4fb0","#c47f17","#2b9ac4","#a23b5d","#4a5866","#1d7a52"];
 const D={
 prompt:{titulo:"Prompt para reformular el objetivo general",partes:[
- ["Rol","Desde qué experticia responde la IA","Actúe como metodóloga en investigación cualitativa en educación.","Orienta el vocabulario, el nivel de exigencia y los criterios con que la IA juzga.","«Eres un experto» sin decir en qué: no cambia nada."],
+ ["Rol","Desde qué experticia responde la IA","Actúe como metodóloga en investigación cualitativa en educación.","Orienta el vocabulario, el nivel de exigencia y los criterios con que la IA juzga.","“Eres un experto” sin decir en qué: no cambia nada."],
  ["Contexto","Lo que la IA necesita saber de su proyecto","Soy estudiante de maestría en educación. Mi pregunta es: ¿cómo transforma el uso de IA generativa los procesos creativos de escritura académica en estudiantes de posgrado? Enfoque cualitativo.","Sin contexto, la IA responde para un estudiante promedio y no para su proyecto.","Pegar todo el documento: la IA se pierde en lo que no importa."],
- ["Tarea","Un verbo y un producto concreto","Proponga tres versiones del objetivo general que respondan a esa pregunta.","Un verbo claro y un producto definido permiten juzgar si la respuesta cumplió.","«Ayúdame con mis objetivos»: no dice qué entregar."],
+ ["Tarea","Un verbo y un producto concreto","Proponga tres versiones del objetivo general que respondan a esa pregunta.","Un verbo claro y un producto definido permiten juzgar si la respuesta cumplió.","“Ayúdame con mis objetivos”: no dice qué entregar."],
  ["Insumos","El material, separado de las instrucciones","<borrador>Mi objetivo actual: Analizar la IA en la escritura.</borrador>","Las etiquetas evitan que la IA confunda su texto con las órdenes.","Mezclar el borrador con la instrucción en un mismo párrafo."],
  ["Restricciones","Lo que no debe hacer y los límites","Un solo verbo en infinitivo por objetivo. No invente autores ni citas. Máximo 40 palabras por versión.","Cierran la puerta a las respuestas genéricas y a las referencias inventadas.","No decir nada sobre fuentes: la IA rellena con citas plausibles."],
  ["Formato","Cómo entrega la respuesta","Tabla: versión | verbo | qué cambia frente a mi borrador.","Un formato fijo se compara y se revisa en segundos.","Dejar el formato libre y recibir tres párrafos difíciles de comparar."],
- ["Verificación","Cómo comprueba su respuesta","Antes de responder, compruebe que cada versión corresponde a la pregunta y marque con [VERIFICAR] lo que yo deba revisar.","Hace visible lo dudoso en lugar de esconderlo en un texto seguro.","Confiar en la respuesta porque «suena bien»."]]},
+ ["Verificación","Cómo comprueba su respuesta","Antes de responder, compruebe que cada versión corresponde a la pregunta y marque con [VERIFICAR] lo que yo deba revisar.","Hace visible lo dudoso en lugar de esconderlo en un texto seguro.","Confiar en la respuesta porque “suena bien”."]]},
 agente:{titulo:"Instrucciones de un agente de revisión de literatura",partes:[
- ["Propósito","La meta verificable","Su meta: construir la tabla de evidencia del capítulo 2 con estudios empíricos 2019–2025 sobre IA y escritura académica.","Sin una meta comprobable, el agente no sabe cuándo terminó.","«Ayúdeme con la revisión»: el agente da vueltas sin rumbo."],
+ ["Propósito","La meta verificable","Su meta: construir la tabla de evidencia del capítulo 2 con estudios empíricos 2019–2025 sobre IA y escritura académica.","Sin una meta comprobable, el agente no sabe cuándo terminó.","“Ayúdeme con la revisión”: el agente da vueltas sin rumbo."],
  ["Conocimiento","El contexto fijo y los archivos","Consulte protocolo.docx y matriz_coherencia.docx. Incluya solo estudios empíricos con población de posgrado, en español o inglés.","El agente decide con sus criterios, no con los suyos propios.","Dejar los criterios de inclusión para después."],
- ["Herramientas","Lo que puede usar y lo prohibido","Puede buscar en Crossref y OpenAlex y leer los archivos adjuntos. No puede modificar archivos ni enviar mensajes.","Limitar las herramientas limita los errores que puede cometer.","Darle acceso a todo «por si acaso»."],
+ ["Herramientas","Lo que puede usar y lo prohibido","Puede buscar en Crossref y OpenAlex y leer los archivos adjuntos. No puede modificar archivos ni enviar mensajes.","Limitar las herramientas limita los errores que puede cometer.","Darle acceso a todo “por si acaso”."],
  ["Ciclo","Los pasos de cada vuelta","En cada vuelta: planee el paso, ejecute una acción, registre el resultado con su fuente y evalúe si se acerca a la meta.","Un ciclo explícito deja rastro de cada decisión.","No pedir registro: el agente entrega resultados sin camino."],
  ["Controles humanos","Cuándo debe pedirle permiso","Pídame confirmación antes de excluir un estudio y antes de redactar la síntesis.","Las decisiones que afectan sus resultados siguen siendo suyas.","Revisar solo al final, cuando ya es tarde para corregir."],
  ["Parada","Cuándo termina","Pare al reunir 15 estudios verificados, tras 20 búsquedas o si no puede verificar una fuente dos veces.","Evita bucles infinitos y trabajo innecesario.","No poner límite: el agente sigue aunque ya no aporte."],
@@ -1139,7 +1139,7 @@ arma();
 }
 </script>
 <script>
-/* ===== Capa de diseño «Partes a la vista» ===== */
+/* ===== Capa de diseño “Partes a la vista” ===== */
 /* -- Temas con vista previa -- */
 try{
 (function(){
@@ -1171,5 +1171,5 @@ try{
 })();
 }catch(e){console.error("Capa de diseño: Temas mínimos",e)}
 </script>
-<script src="identidad/barra.js" defer></script></body>
+<script src="identidad/barra.js?v=20261204" defer></script></body>
 </html>
