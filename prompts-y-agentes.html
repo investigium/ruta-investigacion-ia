@@ -241,6 +241,8 @@ table.arts .crit input{width:auto}
 /* una pantalla por tema */
 body.app section.vista{display:none;border-bottom:0;min-height:calc(100vh - 230px)}
 body.app section.vista.on{display:block}
+body.app section.vista .revelar{opacity:1!important;transform:none!important;transition:none!important}
+@media (max-width:760px){.ec-identidad{flex-wrap:wrap;gap:8px;padding:10px 14px!important;max-width:100%;overflow-x:hidden}}
 .paginador{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:36px}
 .paginador a{display:block;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);font-weight:600}
 .paginador a small{display:block;color:var(--muted);font-weight:400;font-size:.82rem}
@@ -1036,7 +1038,7 @@ function mostrar(){
   const act=ids.includes(id)?id:"inicio";
   vistas.forEach(s=>s.classList.toggle("on",s.id===act));
   links.forEach(a=>{const on=a.getAttribute("href")==="#"+act;a.classList.toggle("activo",on);if(on){a.setAttribute("aria-current","page");a.scrollIntoView({block:"nearest",inline:"center"})}else a.removeAttribute("aria-current")});
-  window.scrollTo(0,0);
+  window.scrollTo({top:0,behavior:"auto"});
   const h=document.querySelector("section.vista.on h1, section.vista.on h2");
   document.title=(act==="inicio"?"":nombre(act)+" · ")+"Prompts, loops y agentes de IA en la investigación";
 }
