@@ -374,7 +374,7 @@ html body .portada .sub,html body .reflexion{max-width:74ch}
 
 <main id="contenido">
 
-<section class="portada vista ec-portada" id="inicio"><div class="wrap">
+<section class="portada vista ec-portada on" id="inicio"><div class="wrap">
   <div class="volver-fila"><a class="volver-ruta" href="./">← Su recorrido</a><span>Paso 0 · Antes de empezar</span></div>
   <h1>Prompts, loops y agentes de IA en la investigación</h1>
   <p class="sub">Qué son, cómo operan dentro de un proyecto de investigación y cómo redactarlos para que la IA trabaje con rigor y usted conserve el criterio.</p>
@@ -1050,7 +1050,7 @@ const K="ruta-ia-taller-prompt-v1";
 let st={};try{st=JSON.parse(localStorage.getItem(K)||"{}")||{}}catch(_){st={}}
 if(!Array.isArray(st.arts)||!st.arts.length)st.arts=[{},{},{},{},{}];
 const guardar=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(_){}};
-const esc=x=>String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc=x=>String(x==null?"":x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const CR=["P","R","A","F","M"];
 const tb=document.getElementById("tArts");
 function pintar(){
