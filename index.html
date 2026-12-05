@@ -1076,8 +1076,8 @@ html body .portada .sub,html body .reflexion{max-width:74ch}
         <p><b>Arrastre aquí sus archivos</b></p>
         <p>o</p>
         <p><label class="btn primario" for="fileIn">Elegir archivos</label></p>
-        <input type="file" id="fileIn" multiple hidden>
-        <p style="font-size:.8rem;color:var(--muted)">Los archivos se guardan en la casilla elegida y el paquete .zip conserva las seis carpetas.</p>
+        <input type="file" id="fileIn" accept=".pdf,.doc,.docx,.txt,.md,.csv,.xlsx,.png,.jpg,.jpeg,.webp" multiple hidden>
+        <p style="font-size:.8rem;color:var(--muted)">Máximo 10 MB por archivo (50 MB en total). Los archivos se guardan en la casilla elegida y el paquete .zip conserva las seis carpetas.</p>
       </div>
       <ul class="lista" id="lista"></ul>
       <p class="vacio" id="vacio">Todavía no hay archivos adjuntos.</p>
@@ -1239,11 +1239,11 @@ Reglas:
       <p class="rot">Escribir</p>
       <h3 class="t">Su mensaje</h3>
       <div class="grid2">
-        <label class="campo">Nombre (opcional)<input type="text" name="nombre" autocomplete="name"></label>
-        <label class="campo">Correo para responderle (opcional)<input type="email" name="email" autocomplete="email"></label>
+        <label class="campo">Nombre (opcional)<input type="text" name="nombre" maxlength="120" autocomplete="name"></label>
+        <label class="campo">Correo para responderle (opcional)<input type="email" name="email" maxlength="160" autocomplete="email"></label>
       </div>
       <label class="campo">Tipo<select name="tipo"><option>Sugerencia</option><option>Comentario</option><option>Algo no funciona</option><option>Pregunta</option></select></label>
-      <label class="campo">Mensaje<textarea name="mensaje" rows="5" required placeholder="Escriba aquí su sugerencia o comentario"></textarea></label>
+      <label class="campo">Mensaje<textarea name="mensaje" rows="5" maxlength="3000" required placeholder="Escriba aquí su sugerencia o comentario"></textarea></label>
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
       <label class="consent"><input type="checkbox" name="acepto" required> <span>Acepto que mi mensaje y los datos que dejé se envíen al autor por medio del servicio FormSubmit, según el <a href="#privacidad">aviso de privacidad</a>.</span></label>
       <div class="acc"><button class="btn primario" type="submit" id="buzonBtn">Enviar al autor</button></div>
@@ -1456,7 +1456,7 @@ $("#csvEv").onclick=()=>{const rows=[EVC.map(c=>c[1]).concat("Verificación"),..
 function parseCSV(txt){txt=txt.replace(/^﻿/,"");const first=txt.split(/\r?\n/)[0]||"";const d=(first.split(";").length>first.split(",").length)?";":",";const out=[];let row=[],cur="",q=false;
   for(let i=0;i<txt.length;i++){const c=txt[i];if(q){if(c==='"'){if(txt[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}else if(c==='"')q=true;else if(c===d){row.push(cur);cur=""}else if(c==="\n"||c==="\r"){if(c==="\r"&&txt[i+1]==="\n")i++;row.push(cur);out.push(row);row=[];cur=""}else cur+=c}
   if(cur||row.length){row.push(cur);out.push(row)}return out.filter(r=>r.some(x=>x.trim()))}
-$("#csvIn").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;let rows=parseCSV(await f.text()).filter(r=>!/^#/.test((r[0]||"").trim()));if(rows.length&&/autor/i.test(rows[0][0]||""))rows=rows.slice(1);
+$("#csvIn").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;if(f.size>5*1024*1024){$("#evEstado").textContent="El archivo CSV supera el límite de 5 MB.";return}let rows=parseCSV(await f.text()).filter(r=>!/^#/.test((r[0]||"").trim()));if(rows.length&&/autor/i.test(rows[0][0]||""))rows=rows.slice(1);
   const nuevos=rows.map(r=>{const o={};EVC.forEach(([k],j)=>o[k]=(r[j]||"").trim());return o});S.ev=S.ev.filter(r=>EVC.some(([k])=>(r[k]||"").trim())).concat(nuevos);if(!S.ev.length)S.ev.push({});persist();drawEv();refresh();$("#evEstado").textContent=`Se importaron ${nuevos.length} filas.`});
 
 /* ---------- Crossref ---------- */
@@ -1650,7 +1650,7 @@ $("#rslJson").onclick=async()=>{const o=Object.assign({_licencia:LIC},S);try{o._
   if(L.length&&tot<=40*1024*1024){o._archivos=[];for(const f of L)o._archivos.push({name:f.name,type:f.type,cas:f.cas,added:f.added,size:f.size,data:await b64(f.blob)})}
   $("#rslEstado").textContent=L.length?(o._archivos?`Respaldo con la revisión, el brief y ${L.length} archivo${L.length>1?"s":""}.`:"Respaldo con la revisión y el brief. Los archivos pasan de 40 MB: descárguelos aparte con el paquete .zip."):"Respaldo con la revisión y el brief."}catch(e){}
   save(new Blob([JSON.stringify(o,null,1)],{type:"application/json"}),`respaldo_revision_${today()}.json`)};
-$("#jsonIn").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const o=JSON.parse(await f.text());if(!o||typeof o!=="object"||Array.isArray(o)||!("pregunta" in o))throw 0;const br=o._brief,ar=o._archivos;delete o._brief;delete o._archivos;delete o._licencia;const B0=BLANK(),lim=v=>typeof v==="string"?v.slice(0,20000):v;const limpio=x=>{if(typeof x==="string")return lim(x);if(typeof x==="number"||typeof x==="boolean"||x===null)return x;if(Array.isArray(x))return x.slice(0,2000).map(limpio);if(typeof x==="object"){const r={};for(const k of Object.keys(x)){if(k==="__proto__"||k==="constructor"||k==="prototype")continue;r[k]=limpio(x[k])}return r}return undefined};const o2={};for(const k of Object.keys(B0)){if(k in o){const v=limpio(o[k]);if(v!==undefined&&(typeof v===typeof B0[k]||B0[k]===null||v===null)&&Array.isArray(v)===Array.isArray(B0[k]))o2[k]=v}}if(!Object.prototype.hasOwnProperty.call(MARCOS,o2.marco))o2.marco=B0.marco;S=Object.assign(B0,o2);persist();initAll();
+$("#jsonIn").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;if(f.size>5*1024*1024){$("#rslEstado").textContent="El respaldo supera el límite de 5 MB.";return}try{const o=JSON.parse(await f.text());if(!o||typeof o!=="object"||Array.isArray(o)||!("pregunta" in o))throw 0;const br=o._brief,ar=o._archivos;delete o._brief;delete o._archivos;delete o._licencia;const B0=BLANK(),lim=v=>typeof v==="string"?v.slice(0,20000):v;const limpio=x=>{if(typeof x==="string")return lim(x);if(typeof x==="number"||typeof x==="boolean"||x===null)return x;if(Array.isArray(x))return x.slice(0,2000).map(limpio);if(typeof x==="object"){const r={};for(const k of Object.keys(x)){if(k==="__proto__"||k==="constructor"||k==="prototype")continue;r[k]=limpio(x[k])}return r}return undefined};const o2={};for(const k of Object.keys(B0)){if(k in o){const v=limpio(o[k]);if(v!==undefined&&(typeof v===typeof B0[k]||B0[k]===null||v===null)&&Array.isArray(v)===Array.isArray(B0[k]))o2[k]=v}}if(!Object.prototype.hasOwnProperty.call(MARCOS,o2.marco))o2.marco=B0.marco;S=Object.assign(B0,o2);persist();initAll();
   if(br&&typeof br==="object"&&window.__rutaBrief)window.__rutaBrief(br);let n=0;if(Array.isArray(ar)&&window.__rutaPut){for(const a of ar){try{if(!a||typeof a.data!=="string"||!/^data:[\w.+\/-]*(;[\w=.-]+)*;base64,/.test(a.data))continue;const blob=await (await fetch(a.data)).blob();await window.__rutaPut(a,blob);n++}catch(_){}}}
   $("#rslEstado").textContent=n?`Respaldo cargado con ${n} archivo${n>1?"s":""}.`:"Respaldo cargado."}catch(_){$("#rslEstado").textContent="El archivo no es un respaldo válido de este portal."}});
 $("#rslReset").onclick=()=>{if($("#rslReset").dataset.armed){S=BLANK();persist();initAll();$("#rslEstado").textContent="Se borró la revisión de este navegador.";delete $("#rslReset").dataset.armed;$("#rslReset").textContent="Empezar de cero";return}
@@ -1666,7 +1666,7 @@ try{const n=localStorage.getItem("ruta-ia-nombre")||"";$("#rslNombre").value=n;$
 const BRIEF=[["pregunta","Pregunta de investigación"],["relevancia","Relevancia"],["antecedentes","Antecedentes y vacío"],["diseno","Diseño metodológico y supuestos"],["campo","Datos o campo (población, fuentes, instrumentos, ética)"],["resultados","Resultados esperados y límites"],["pasos","Próximos pasos"]];
 let bst=load("ruta-ia-brief",{});
 const drawBrief=()=>$("#briefForm").innerHTML=BRIEF.map(([k,l])=>`<label class="campo" for="b-${k}">${esc(l)}<textarea id="b-${k}" data-b="${k}" rows="3">${esc(bst[k]||"")}</textarea></label>`).join("");drawBrief();
-window.__rutaBrief=o=>{bst=o;store("ruta-ia-brief",bst);drawBrief()};
+window.__rutaBrief=o=>{const b={};if(o&&typeof o==="object")BRIEF.forEach(([k])=>{if(typeof o[k]==="string")b[k]=o[k].slice(0,20000)});bst=b;store("ruta-ia-brief",bst);drawBrief()};
 $("#briefForm").addEventListener("input",e=>{const k=e.target.dataset.b;if(!k)return;bst[k]=e.target.value;store("ruta-ia-brief",bst)});
 $("#briefFill").onclick=()=>{const t=[S.sintesis,S.hueco?"Vacío: "+S.hueco:""].filter(F).join("\n\n");if(!t){$("#briefEstado").textContent="La revisión todavía no tiene síntesis ni vacío (paso 7).";return}bst.antecedentes=t;store("ruta-ia-brief",bst);drawBrief();$("#briefEstado").textContent="Se trajo la síntesis de la revisión a “Antecedentes y vacío”."};
 $("#briefBtn").addEventListener("click",async()=>{const d=await lib("docx");if(!d){$("#briefEstado").textContent="No se pudo cargar el generador de Word.";return}
@@ -1722,18 +1722,19 @@ async function render(){const L=(await all()).sort((a,b)=>(a.cas||"").localeComp
   const vac=CAS.filter(c=>!L.some(f=>f.cas===c[0]));$("#debil").textContent=L.length?(vac.length?"Casillas sin archivos: "+vac.map(c=>c[1]).join(", ")+".":"Las seis carpetas tienen archivos."):"";
   $("#lista").innerHTML=L.map(f=>`<li><div><div class="nm">${esc(f.name)}</div><div class="md">${esc((f.cas||"sin casilla").replace("_"," · "))} · ${kb(f.size)} · ${new Date(f.added).toLocaleString("es-CO",{dateStyle:"medium",timeStyle:"short"})}</div></div><div class="ac"><button class="btn" type="button" data-dl="${f.id}">Descargar</button><button class="btn" type="button" data-rm="${f.id}" aria-label="Quitar ${esc(f.name)}">Quitar</button></div></li>`).join("");
   $("#vacio").hidden=L.length>0;$("#zipBtn").disabled=!L.length;$("#clearBtn").disabled=!L.length}
-async function addFiles(list){let n=0;for(const f of list){await put({id:Date.now()+"-"+(seq++),name:f.name,size:f.size,type:f.type,added:Date.now(),blob:f,cas:$("#casillaSel").value});n++}
-  $("#estado").textContent=n?`${n} archivo${n>1?"s":""} adjunto${n>1?"s":""}.`:"";render()}
+const safeFileName=s=>{const b=String(s||"archivo").replace(/.*[\/\\]/,"").replace(/\.\.+/g,".").replace(/[\x00-\x1f:*?"<>|]/g,"_").trim();return(b&&b!=="."&&b!=="..")?b.slice(0,120):"archivo"};
+async function addFiles(list){const cur=await all();let tot=cur.reduce((a,x)=>a+(x.size||0),0),n=0,skip=0;for(const f of list){if(f.size>10*1024*1024||tot+f.size>50*1024*1024){skip++;continue}tot+=f.size;await put({id:Date.now()+"-"+(seq++),name:safeFileName(f.name),size:f.size,type:f.type,added:Date.now(),blob:f,cas:$("#casillaSel").value});n++}
+  $("#estado").textContent=(n?`${n} archivo${n>1?"s":""} adjunto${n>1?"s":""}.`:"")+(skip?` (${skip} omitido${skip>1?"s":""} por superar 10 MB c/u o 50 MB en total.)`:"");render()}
 $("#fileIn").addEventListener("change",e=>{addFiles([...e.target.files]);e.target.value=""});
 const drop=$("#drop");["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("on")}));["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("on")}));
 drop.addEventListener("drop",e=>addFiles([...(e.dataTransfer?.files||[])]));
 $("#lista").addEventListener("click",async e=>{const dl=e.target.closest("[data-dl]"),rm=e.target.closest("[data-rm]");if(dl){const f=(await all()).find(x=>x.id===dl.dataset.dl);if(f)save(f.blob,f.name)}if(rm){await del(rm.dataset.rm);$("#estado").textContent="Archivo quitado.";render()}});
 $("#clearBtn").addEventListener("click",async()=>{for(const f of await all())await del(f.id);$("#estado").textContent="Se quitaron todos los archivos.";render()});
 $("#zipBtn").addEventListener("click",async()=>{const L=await all();if(!L.length)return;$("#estado").textContent="Preparando el paquete…";if(!(await lib("JSZip"))){$("#estado").textContent="No se pudo cargar el generador de ZIP. Revise la conexión.";return}const z=new JSZip();z.file("LEAME_licencia.txt",LIC+"\r\nLos archivos de las carpetas son de su autor y conservan sus propios derechos.");const used=new Set();
-  for(const f of L){let n=f.name,k=1;while(used.has((f.cas||"")+"/"+n)){const i=f.name.lastIndexOf(".");n=i>0?f.name.slice(0,i)+` (${k})`+f.name.slice(i):f.name+` (${k})`;k++}used.add((f.cas||"")+"/"+n);z.file((f.cas?f.cas+"/":"")+n,f.blob)}
+  for(const f of L){const base=safeFileName(f.name);let n=base,k=1;while(used.has((f.cas||"")+"/"+n)){const i=base.lastIndexOf(".");n=i>0?base.slice(0,i)+` (${k})`+base.slice(i):base+` (${k})`;k++}used.add((f.cas||"")+"/"+n);z.file((f.cas?f.cas+"/":"")+n,f.blob)}
   const nom=($("#nombre").value||"entrega").trim().replace(/[\\/:*?"<>|]/g,"").replace(/\s+/g,"_")||"entrega";save(await z.generateAsync({type:"blob"}),`${nom}_${today()}.zip`);$("#estado").textContent="Paquete descargado."});
 window.__rutaFiles=()=>db?all():Promise.resolve([]);
-window.__rutaPut=async(a,blob)=>{if(!db)return;await put({id:Date.now()+"-"+(seq++),name:a.name,size:blob.size,type:a.type||blob.type,added:a.added||Date.now(),blob,cas:a.cas||""});render()};
+window.__rutaPut=async(a,blob)=>{if(!db||blob.size>10*1024*1024)return;const casOk=CAS.some(c=>c[0]===a.cas)?a.cas:"";await put({id:Date.now()+"-"+(seq++),name:safeFileName(a.name),size:blob.size,type:a.type||blob.type,added:a.added||Date.now(),blob,cas:casOk});render()};
 openDB().then(x=>{db=x;render()});
 
 /* ---------- Plantillas ---------- */
@@ -1790,18 +1791,22 @@ $$("[data-doc]").forEach(b=>b.addEventListener("click",async()=>{if(!(await lib(
 
 /* ---------- Buzón de comentarios ---------- */
 (function(){
-  const f=$("#buzon"),est=$("#buzonEstado"),btn=$("#buzonBtn"),DEST="investigium.lab@gmail.com";
+  const f=$("#buzon"),est=$("#buzonEstado"),btn=$("#buzonBtn"),DEST="investigium.lab@gmail.com",TIPOS=["Sugerencia","Comentario","Algo no funciona","Pregunta"];
   f.addEventListener("submit",async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f));
-    if(v._honey)return;if(!(v.mensaje||"").trim()){est.textContent="Escriba su mensaje antes de enviarlo.";f.mensaje.focus();return}
-    if(v.email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)){est.textContent="Revise el correo: parece incompleto.";f.email.focus();return}
+    if(v._honey)return;
+    try{const ult=Number(sessionStorage.getItem("ruta-buzon-ts")||0);if(ult&&Date.now()-ult<60000){est.textContent="Espere un minuto antes de enviar otro mensaje.";return}}catch(_){}
+    const msg=String(v.mensaje||"").trim().slice(0,3000),nom=String(v.nombre||"").trim().slice(0,120),em=String(v.email||"").trim().slice(0,160),tipo=TIPOS.includes(v.tipo)?v.tipo:"Comentario";
+    if(!msg){est.textContent="Escriba su mensaje antes de enviarlo.";f.mensaje.focus();return}
+    if(em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){est.textContent="Revise el correo: parece incompleto.";f.email.focus();return}
     if(!f.acepto.checked){est.textContent="Marque la casilla de autorización para enviar el mensaje.";f.acepto.focus();return}
     btn.disabled=true;est.textContent="Enviando…";
-    delete v.acepto;const datos={_subject:`${v.tipo} · Ruta de investigación con IA`,_template:"table",Tipo:v.tipo,Nombre:v.nombre||"(sin nombre)",Correo:v.email||"(no dejó correo)",Mensaje:v.mensaje,Página:location.href};
-    if(v.email)datos._replyto=v.email;
+    delete v.acepto;const datos={_subject:`${tipo} · Ruta de investigación con IA`,_template:"table",Tipo:tipo,Nombre:nom||"(sin nombre)",Correo:em||"(no dejó correo)",Mensaje:msg,Página:location.href};
+    if(em)datos._replyto=em;
     try{const r=await fetch(`https://formsubmit.co/ajax/${DEST}`,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(datos)});const j=await r.json().catch(()=>({}));
       if(!r.ok||String(j.success)==="false")throw new Error(j.message||"error");
+      try{sessionStorage.setItem("ruta-buzon-ts",String(Date.now()))}catch(_){}
       f.reset();est.textContent="¡Gracias! Su mensaje fue enviado.";}
-    catch(err){const act=/activ/i.test(String(err&&err.message));const body=encodeURIComponent(`${v.mensaje}\n\n— ${v.nombre||"Sin nombre"}${v.email?" ("+v.email+")":""}`);
+    catch(err){const act=/activ/i.test(String(err&&err.message));const body=encodeURIComponent(`${msg}\n\n— ${nom||"Sin nombre"}${em?" ("+em+")":""}`);
       est.innerHTML=(act?"El buzón todavía se está activando y su mensaje no se guardó. ":"No se pudo enviar desde el portal. ")+`<a href="mailto:${DEST}?subject=${encodeURIComponent(datos._subject)}&body=${body}">Ábralo en su correo</a> y envíelo desde allí.`;}
     finally{btn.disabled=false}});
 })();
@@ -2199,7 +2204,8 @@ pinta()}}
     if(!soporta||!selVoz)return;
     const vs=window.speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang)).sort((a,b)=>puntajeVoz(b)-puntajeVoz(a));
     const prev=selVoz.value;
-    selVoz.innerHTML='<option value="">Automática (español latinoamericano)</option>'+vs.map(v=>`<option value="${v.name}">${v.name} (${v.lang})</option>`).join("");
+    selVoz.textContent="";const op0=document.createElement("option");op0.value="";op0.textContent="Automática (español latinoamericano)";selVoz.appendChild(op0);
+    vs.forEach(v=>{const op=document.createElement("option");op.value=v.name;op.textContent=`${v.name} (${v.lang})`;selVoz.appendChild(op)});
     if(prev&&vs.some(v=>v.name===prev))selVoz.value=prev;
   }
   if(soporta){poblarVoces();window.speechSynthesis.onvoiceschanged=poblarVoces}

@@ -134,7 +134,7 @@
    contador al pie y revelado suave del texto. */
 (function () {
  var LABS = [
-  [/investigium\.github\.io|\/ruta-investigacion-ia|\/libro-prompts-matriz/, '#2fa8e0', 'Investigación apoyada con IA'],
+  [/investigium\.github\.io|\/ruta-investigacion-ia|\/libro-prompts-matriz/, '#74c7ee', 'Investigación apoyada con IA'],
   [/\/qualitative-analysis/, '#f4b400', 'Modelos de análisis cualitativo'],
   [/\/MOOC-analisis-fenomenologico/, '#ff9e8c', 'Análisis fenomenológico'],
   [/\/ruta-teoria-fundamentada/, '#c9d930', 'Teoría fundamentada'],
