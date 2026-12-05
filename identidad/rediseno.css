@@ -71,6 +71,7 @@ html.ec-rediseno .ec-lab-banda .ec-c{display:inline-flex;align-items:baseline;ga
 html.ec-rediseno .ec-lab-banda .ec-c svg{width:17px;height:17px;color:#2E6B47;vertical-align:-2px;align-self:center}
 html.ec-rediseno .ec-lab-banda .ec-c b{font-family:"Alegreya",Georgia,serif;font-size:1.3rem;font-weight:700;color:#2E6B47;font-variant-numeric:tabular-nums;line-height:1}
 html.ec-rediseno .ec-lab-banda .ec-c small{font-size:.82rem;color:#5E5C57;font-weight:500}
+html.ec-rediseno .portada .contador{display:none!important}
 html.ec-rediseno .ec-identidad .ec-idioma{background:transparent!important;border:1px solid #D8D4CC!important}
 html.ec-rediseno .ec-identidad .ec-idioma svg{color:#5E5C57!important}
 html.ec-rediseno .ec-identidad .ec-idioma a{color:#1E1F22!important;min-height:36px;padding:0 10px;display:inline-flex;align-items:center}
