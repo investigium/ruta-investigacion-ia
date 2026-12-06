@@ -213,8 +213,11 @@ html.ec-rediseno .confirm-dialog{max-height:calc(100dvh - 32px)!important}
 html.ec-rediseno .ec-lab-banda .ec-contador-top{gap:22px}
 html.ec-rediseno .ec-lab-banda .ec-c{gap:7px}
 @media(max-width:900px){
- html.ec-rediseno .bot-abrir{bottom:calc(68px + env(safe-area-inset-bottom))!important}
+ html.ec-rediseno .bot-abrir{bottom:calc(84px + env(safe-area-inset-bottom))!important}
 }
 @media(max-width:600px){
  html.ec-rediseno .ec-identidad .volver,html.ec-rediseno .ec-identidad a.regreso{display:none!important}
 }
+
+/* Wrap titulo subbarra movil */
+@media (max-width:560px){html.ec-rediseno .ec-lab-banda .ec-lab-nombre{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}}
