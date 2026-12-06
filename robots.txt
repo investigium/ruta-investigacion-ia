@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://investigium.github.io/ruta-investigacion-ia/sitemap.xml
