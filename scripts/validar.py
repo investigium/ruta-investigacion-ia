@@ -18,5 +18,9 @@ for f in R.rglob("*"):
         for ref in re.findall(r'(?:src|href)="([^"#?:]+\.(?:html|js|css|jpe?g|png|webp|svg|docx|json|ico))"', t):
             if not ref.startswith("/") and not (f.parent / ref).exists():
                 err.append(f"Enlace roto en {f.name}: {ref}")
+import subprocess
+if (R/"scripts/csp.py").exists():
+    r=subprocess.run([sys.executable,str(R/"scripts/csp.py")],capture_output=True,text=True)
+    if r.returncode: err.append(r.stdout.strip())
 print("\n".join(err) or "OK")
 sys.exit(1 if err else 0)
