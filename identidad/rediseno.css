@@ -221,3 +221,28 @@ html.ec-rediseno .ec-lab-banda .ec-c{gap:7px}
 
 /* Wrap titulo subbarra movil */
 @media (max-width:560px){html.ec-rediseno .ec-lab-banda .ec-lab-nombre{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}}
+
+/* Correcciones UX iOS 17/18, Android, Tablet y Escritorio (2026-12-06) */
+html.ec-rediseno .ec-lab-banda .ec-lab-kicker{color:#1E1F22!important}
+html.ec-rediseno :is(table.ed :is(input,textarea,select),.bot-form input,.ayuda-controles select){font-size:max(16px,1rem)!important;min-height:44px}
+html.ec-rediseno .ec-lab-banda .ec-contador{display:inline-flex!important;align-items:center!important;gap:22px!important}
+html.ec-rediseno .ec-lab-banda .ec-c{display:inline-flex!important;align-items:center!important;gap:7px!important}
+html.ec-rediseno label:has(>input[type=checkbox]),html.ec-rediseno .consentimiento,html.ec-rediseno label.check{min-height:48px;display:inline-flex;align-items:center;gap:10px;cursor:pointer}
+html.ec-rediseno input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:#1E1F22}
+html.ec-rediseno .hoja{z-index:45!important}
+
+@media (max-width:900px),(pointer:coarse){
+ html.ec-rediseno :is(.ec-cal-btn,.ec-cal-auto .cal-cab button,.cal-nav,.volver-ini,.volver-ruta,.ayuda-btn,.ayuda-cerrar,.ayuda-controles button,#buzonBtn,.bot-abrir,.bot-cerrar,.ec-identidad a,.ec-identidad .ec-idioma a,.idioma button,.idioma a,.tabs button,[role=tab],nav.top ul a,.sub-nav a,.btn,a.btn){min-height:48px!important;min-width:48px;display:inline-flex!important;align-items:center;justify-content:center}
+ html.ec-rediseno .ec-identidad .ec-idioma,html.ec-rediseno .idioma,html.ec-rediseno :is(.tabs,[role=tablist]){gap:8px!important}
+ html.ec-rediseno .tabbar{gap:4px!important}
+ html.ec-rediseno nav.top ul{flex-wrap:nowrap!important;overflow-x:auto!important;gap:8px!important;-webkit-overflow-scrolling:touch}
+ html.ec-rediseno main{padding-bottom:140px!important}
+}
+
+@media (max-width:600px){
+ html.ec-rediseno .ec-identidad{padding:6px 12px!important;gap:6px 8px!important}
+ html.ec-rediseno .ec-lab-banda{padding:8px 14px!important;gap:6px 12px!important}
+ html.ec-rediseno .ec-lab-banda .ec-lab-nombre{font-size:1.1rem!important}
+ html.ec-rediseno .ec-lab-banda .ec-contador-top{padding:4px 12px!important;gap:14px!important}
+ html.ec-rediseno .table-wrap,html.ec-rediseno #rsl .ed-wrap{overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+}
