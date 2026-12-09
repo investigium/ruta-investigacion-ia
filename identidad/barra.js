@@ -277,3 +277,40 @@
  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sello); else sello();
  document.addEventListener('nav', sello);
 })();
+
+/* Barra superior en celular y tableta: se oculta al bajar y reaparece al subir, para ganar espacio de lectura. */
+(function () {
+ function autoOcultar() {
+  var nav = document.querySelector('nav.top');
+  if (!nav || !window.matchMedia) return;
+  var chica = window.matchMedia('(max-width:900px)');
+  /* Marca la posición natural de la barra, que al ser sticky cambia con el desplazamiento. */
+  var marca = document.createElement('div');
+  marca.setAttribute('aria-hidden', 'true');
+  nav.parentNode.insertBefore(marca, nav);
+  var previo = 0, giro = 0, pendiente = false;
+  function pos() {
+    /* Acota el rebote de iOS en los extremos de la página. */
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    return Math.max(0, Math.min(window.scrollY, max));
+  }
+  function mostrar() { nav.classList.remove('ec-oculta'); previo = giro = pos(); }
+  function revisar() {
+    pendiente = false;
+    var y = pos(), inicio = marca.getBoundingClientRect().top + window.scrollY;
+    if (!chica.matches || y <= inicio + nav.offsetHeight) { mostrar(); return; }
+    if ((y > previo) !== (previo > giro)) giro = previo;
+    previo = y;
+    if (y - giro > 12 && !nav.querySelector(':focus-visible')) nav.classList.add('ec-oculta');
+    else if (giro - y > 12) nav.classList.remove('ec-oculta');
+  }
+  window.addEventListener('scroll', function () {
+    if (!pendiente) { pendiente = true; requestAnimationFrame(revisar); }
+  }, { passive: true });
+  nav.addEventListener('focusin', mostrar);
+  window.addEventListener('hashchange', mostrar);
+  window.addEventListener('resize', revisar);
+  previo = giro = pos();
+ }
+ if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', autoOcultar); else autoOcultar();
+})();

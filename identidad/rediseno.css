@@ -246,3 +246,10 @@ html.ec-rediseno .hoja{z-index:45!important}
  html.ec-rediseno .ec-lab-banda .ec-contador-top{padding:4px 12px!important;gap:14px!important}
  html.ec-rediseno .table-wrap,html.ec-rediseno #rsl .ed-wrap{overflow-x:auto!important;-webkit-overflow-scrolling:touch}
 }
+
+/* Barra superior en celular y tableta: se oculta al bajar y vuelve al subir (clase puesta por barra.js) */
+@media (max-width:900px){
+ html.ec-rediseno body nav.top{transition:transform .22s ease}
+ html.ec-rediseno body nav.top.ec-oculta{transform:translateY(-101%)}
+}
+@media (max-width:900px) and (prefers-reduced-motion:reduce){html.ec-rediseno body nav.top{transition:none}}
