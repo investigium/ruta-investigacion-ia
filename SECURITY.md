@@ -1,6 +1,6 @@
 # Seguridad
 
-**Ruta de investigación con IA** es un sitio estático publicado en GitHub Pages: no tiene servidor propio, base de datos ni cuentas de usuario. Lo que cada persona escribe en las herramientas se queda en su navegador.
+**Ruta de investigación+IA** es un sitio estático publicado en GitHub Pages: no tiene servidor propio, base de datos ni cuentas de usuario. Lo que cada persona escribe en las herramientas se queda en su navegador.
 
 ## Medidas
 - Política de seguridad de contenido (`Content-Security-Policy`) en las páginas HTML.

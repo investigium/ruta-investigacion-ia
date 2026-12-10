@@ -1,6 +1,6 @@
 # Licencia
 
-**Ruta de investigación con IA** © 2026 Elver Chaparro Cardozo
+**Ruta de investigación+IA** © 2026 Elver Chaparro Cardozo
 
 ## Contenidos
 
