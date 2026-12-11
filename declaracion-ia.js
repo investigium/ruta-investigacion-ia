@@ -186,13 +186,13 @@
     return t;
   }
   var editado = !!S.textoEditado;
-  function cambio(forzar) { pintarRed(); if (editado && !forzar) return; S.texto = generar(); $("#trzTexto").value = S.texto; persist(); }
+  function cambio(forzar) { pintarRed(); pintarLinea(); estadoRubrica(); if (editado && !forzar) return; S.texto = generar(); $("#trzTexto").value = S.texto; persist(); }
   $("#trzTexto").value = S.texto || generar();
   $("#trzTexto").addEventListener("input", function () { S.texto = this.value; editado = S.textoEditado = true; persist(); });
   $("#trzRegenerar").onclick = function () { editado = S.textoEditado = false; cambio(true); };
   $("#trzCopiar").onclick = function () { var b = this; navigator.clipboard.writeText($("#trzTexto").value).then(function () { b.textContent = "Copiado"; setTimeout(function () { b.textContent = "Copiar"; }, 1600); }); };
   CAMPOS.forEach(function (k) { var el = $("#trz" + k.charAt(0).toUpperCase() + k.slice(1)); el.value = S[k] || ""; el.addEventListener("input", function () { S[k] = el.value; persist(); if (k === "financiamiento") cambio(); }); });
-  pintarRed();
+  pintarRed(); pintarLinea(); estadoRubrica();
 
   /* Word: mismo generador y misma integridad (SRI) que el resto de la Ruta */
   var LIB = ["https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js", "https://unpkg.com/docx@8.5.0/build/index.umd.js"];
@@ -249,13 +249,14 @@
       U.length ? tabla([hdr(HDR_U)].concat(U.map(function (r) { return new d.TableRow({ children: r.map(function (x) { return cell(x); }) }); }))) : P("Sin usos registrados.", { i: true })
     ];
     if (U.length) {
-      ch.push(H2(pref + "3. Resumen por fase"));
+      ch.push(H2(pref + "3. Línea de tiempo y resumen por fase"));
       var C = conteo(), porF = {}; C.forEach(function (r) { porF[r[0]] = r; });
       var fs = FASES.filter(function (f) { return f && U.some(function (r) { return r[0] === f; }); });
-      ch.push(tabla([hdr(["Fase", "Modelos", "Usos", "Nivel más alto", "Prompts (ini · sec · comp)"])].concat(fs.map(function (f) {
+      ch.push(tabla([hdr(["Fase", "Periodo", "Modelos", "Usos", "Nivel más alto", "Prompts (ini · sec · comp)"])].concat(fs.map(function (f) {
         var R = U.filter(function (r) { return r[0] === f; }), c = porF[f];
         var n = R.map(function (r) { return NIVELES.indexOf(r[8]); }).reduce(function (a, b) { return Math.max(a, b); }, 0);
-        return new d.TableRow({ children: [cell(f, { b: true }), cell(uniq(R.map(function (r) { return r[2].trim(); })).join(", ")), cell(String(R.length)), cell(n ? NIVELES[n] : "—"), cell(c ? c[1] + " · " + c[2] + " · " + c[3] : "0")] });
+        var dd = R.map(function (r) { return r[1]; }).filter(F).sort();
+        return new d.TableRow({ children: [cell(f, { b: true }), cell(periodo(dd[0], dd[dd.length - 1])), cell(uniq(R.map(function (r) { return r[2].trim(); })).join(", ")), cell(String(R.length)), cell(n ? NIVELES[n] : "—"), cell(c ? c[1] + " · " + c[2] + " · " + c[3] : "0")] });
       }))));
     }
     ch.push(H2(pref + "4. Red de prompts"));
@@ -327,6 +328,73 @@
       bt.textContent = n ? "Pasados: " + n + ". Complete prompts y verificación en “Declarar el uso de IA”" : "Ya estaban en la bitácora";
     };
   }
+
+  /* ---------- Línea de tiempo por fase ---------- */
+  function fecha(iso) { var MES3 = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"], p = String(iso || "").split("-"); return p.length === 3 ? +p[2] + " " + MES3[+p[1] - 1] + " " + p[0] : (iso || ""); }
+  function periodo(a, b) { return !a ? "Sin fecha" : a === b ? fecha(a) : fecha(a) + " – " + fecha(b); }
+  function linea() {
+    var U = usosLlenos(), Pr = promptsLlenos();
+    return FASES.filter(function (f) { return f && U.some(function (r) { return r[0] === f; }); }).map(function (f) {
+      var R = U.filter(function (r) { return r[0] === f; }), d = R.map(function (r) { return r[1]; }).filter(F).sort();
+      return { fase: f, ini: d[0] || "", fin: d[d.length - 1] || "", herr: uniq(R.map(function (r) { return r[2].trim(); })), usos: R.length, prompts: Pr.filter(function (p) { return p[3] === f; }).length };
+    });
+  }
+  function pintarLinea() {
+    var caja = document.getElementById("trzLinea"); if (!caja) return;
+    var L = linea();
+    if (!L.length) { caja.innerHTML = '<p class="nota">Cuando registre usos con fecha y fase, aquí verá en qué periodo usó la IA en cada etapa.</p>'; return; }
+    var t = L.map(function (x) { return x.ini; }).concat(L.map(function (x) { return x.fin; })).filter(F).sort();
+    var t0 = Date.parse(t[0]), t1 = Date.parse(t[t.length - 1]), span = Math.max(t1 - t0, 864e5);
+    caja.innerHTML = '<div class="scroll" style="position:relative;min-width:0;max-width:100%"><table style="min-width:760px"><thead><tr><th>Fase</th><th>Periodo</th><th style="width:28%">En el tiempo</th><th>Herramientas</th><th>Usos</th><th>Prompts</th></tr></thead><tbody>' +
+      L.map(function (x) {
+        var a = x.ini ? (Date.parse(x.ini) - t0) / span * 100 : 0, b = x.fin ? (Date.parse(x.fin) - t0) / span * 100 : a;
+        var bar = x.ini ? '<div style="position:relative;height:12px;background:#F1F2F3;border-radius:6px" aria-hidden="true"><span style="position:absolute;top:0;bottom:0;left:' + a.toFixed(1) + '%;width:max(12px,' + (b - a).toFixed(1) + '%);background:var(--lab,#74c7ee);border-radius:6px"></span></div>' : "";
+        return "<tr><td><b>" + esc(x.fase) + "</b></td><td>" + esc(periodo(x.ini, x.fin)) + "</td><td>" + bar + "</td><td>" + esc(x.herr.join(", ")) + "</td><td>" + x.usos + "</td><td>" + x.prompts + "</td></tr>";
+      }).join("") + "</tbody></table></div>" +
+      '<p class="nota" style="margin-top:8px">Uso de IA entre ' + esc(fecha(t[0])) + " y " + esc(fecha(t[t.length - 1])) + ", en " + (L.length === 1 ? "una fase" : L.length + " fases") + ".</p>";
+  }
+
+  /* ---------- Anotar desde cada paso: marca la fase y la fecha ---------- */
+  function faseDe(code) { var c = String(code || "").toLowerCase(); return FASES.filter(function (f) { return f.toLowerCase().indexOf("paso " + c + " ·") === 0; })[0] || ""; }
+  function anotar(code) {
+    var f = faseDe(code); if (!f) return;
+    var u = S.usos[S.usos.length - 1];
+    if (u && !F(u[2])) { u[0] = f; u[1] = hoy(); } else S.usos.push([f, hoy(), "", "", "", "", "", "", ""]);
+    persist(); drawU(); cambio();
+    setTimeout(function () {
+      var rows = document.querySelectorAll("#trzBody tr"), last = rows[rows.length - 1]; if (!last) return;
+      last.scrollIntoView({ block: "center" }); var inp = last.querySelector('[data-j="2"]'); if (inp) inp.focus();
+      var av = document.getElementById("trzAviso"); if (av) av.textContent = "Fila nueva en " + f + ", con fecha de hoy. Complete la herramienta, los prompts y cómo verificó.";
+    }, 350);
+  }
+  (function () {
+    var q = new URLSearchParams(location.search), c = q.get("fase");
+    if (c) { q.delete("fase"); var qs = q.toString(); history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash); anotar(c); }
+    [["rsl", "3"], ["engranaje", "6"], ["rubrica", "7"]].forEach(function (x) {
+      var sec = document.getElementById(x[0]); if (!sec) return;
+      var w = sec.querySelectorAll(":scope > .wrap"), dest = w[w.length - 1] || sec;
+      var p = document.createElement("p"); p.className = "nota anotar-ia"; p.style.marginTop = "18px";
+      p.innerHTML = '¿Usó IA en este paso? <a href="?fase=' + x[1] + '#declaracion-ia" data-fase="' + x[1] + '">Anótelo en la bitácora de IA</a>: la fase y la fecha quedan marcadas.';
+      dest.appendChild(p);
+    });
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[data-fase]"); if (!a) return;
+      e.preventDefault(); location.hash = "#declaracion-ia"; anotar(a.dataset.fase);
+    });
+  })();
+
+  /* ---------- Paso 7: estado de la declaración antes de entregar ---------- */
+  function estadoRubrica() {
+    var sec = document.getElementById("rubrica"); if (!sec) return;
+    var el = document.getElementById("trzRubrica");
+    if (!el) { el = document.createElement("div"); el.id = "trzRubrica"; el.className = "relacion"; el.style.marginTop = "18px"; var w = sec.querySelectorAll(":scope > .wrap"); (w[w.length - 1] || sec).appendChild(el); }
+    var U = usosLlenos(), L = linea(), sinV = U.filter(function (r) { return !F(r[7]); }).length, sinP = U.filter(function (r) { return !F(r[4]); }).length;
+    if (!U.length) { el.innerHTML = '<p><b>Uso de IA: sin registrar.</b> Antes de entregar, anote en la <a href="#declaracion-ia">bitácora de IA</a> qué usó en cada fase. Si no usó IA, declárelo en su metodología.</p>'; return; }
+    var t = U.map(function (r) { return r[1]; }).filter(F).sort();
+    var pend = []; if (sinP) pend.push(sinP + (sinP === 1 ? " uso sin prompts" : " usos sin prompts")); if (sinV) pend.push(sinV + (sinV === 1 ? " uso sin verificación" : " usos sin verificación"));
+    el.innerHTML = "<p><b>Uso de IA: " + U.length + (U.length === 1 ? " uso" : " usos") + " en " + (L.length === 1 ? "una fase" : L.length + " fases") + (t.length ? ", entre " + esc(fecha(t[0])) + " y " + esc(fecha(t[t.length - 1])) : "") + ".</b> " +
+      (pend.length ? "Pendiente: " + esc(lista(pend)) + ". " : "Cada uso tiene prompts y verificación. ") + '<a href="#declaracion-ia">Revisar la declaración</a></p>';
+  }
   /* para el reporte de la revisión y la matriz: misma bitácora */
-  window.trazabilidadIA = { datos: function () { return S; }, generar: generar, referencias: referencias, partes: partes };
+  window.trazabilidadIA = { datos: function () { return S; }, generar: generar, referencias: referencias, partes: partes, anotar: anotar };
 })();

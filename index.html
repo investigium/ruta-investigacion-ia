@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com 'sha256-JgN8ess4sW0X1zr57PNuWl0+CF/e8PZuMujUvu4ankg=' 'sha256-iB4rzc6++UUqJgdIQpRPDR6TDsvTk/7iLLJWkUyK5c4=' 'sha256-O/0dPlBoMTICQ4ucYHFVBswC6CFSUldQ+zwnIFDBsiU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.gstatic.com https://translate.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://www.gstatic.com https://www.google.com https://translate.google.com https://translate.googleapis.com https://fonts.gstatic.com; connect-src 'self' data: blob: https://api.crossref.org https://formsubmit.co https://abacus.jasoncameron.dev https://translate.googleapis.com https://translate-pa.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://cloud.umami.is https://gateway.umami.is; frame-src 'self' https://translate.google.com https://translate.googleapis.com; object-src 'none'; base-uri 'self'; form-action https://formsubmit.co">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com 'sha256-kzAlIX/CQc1KN6lWR72ZNk0dd2SePQLQd9WmOgfEUoU=' 'sha256-iB4rzc6++UUqJgdIQpRPDR6TDsvTk/7iLLJWkUyK5c4=' 'sha256-O/0dPlBoMTICQ4ucYHFVBswC6CFSUldQ+zwnIFDBsiU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.gstatic.com https://translate.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://www.gstatic.com https://www.google.com https://translate.google.com https://translate.googleapis.com https://fonts.gstatic.com; connect-src 'self' data: blob: https://api.crossref.org https://formsubmit.co https://abacus.jasoncameron.dev https://translate.googleapis.com https://translate-pa.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://cloud.umami.is https://gateway.umami.is; frame-src 'self' https://translate.google.com https://translate.googleapis.com; object-src 'none'; base-uri 'self'; form-action https://formsubmit.co">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="4dc54185-777d-4341-b65d-beb87c32fab5" data-domains="investigium.github.io"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Integración de la IA en la investigación en ciencias sociales y humanas · Ruta de investigación+IA</title>
@@ -1224,6 +1224,7 @@ Reglas:
         <tr><td>Reflexividad</td><td>¿Declara su posición, su relación con el campo y cómo influyó en lo que vio?</td></tr>
         <tr><td>Saturación o poder de la información</td><td>¿Justifica el número de participantes por la riqueza de los datos y no solo por una cifra? (Malterud et al., 2016)</td></tr>
         <tr><td>Ética</td><td>¿Tiene consentimiento informado, aval del comité y un plan para proteger los datos de los participantes?</td></tr>
+      <tr><td>Transparencia en el uso de IA</td><td>¿Declara qué IA usó, en qué fases y en qué fechas, con qué prompts y cómo verificó cada respuesta? (vea <a href="#declaracion-ia">Declarar el uso de IA</a>)</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -1269,6 +1270,7 @@ Reglas:
       <p class="nota">Una fila por cada uso que influya en su tesis. Una respuesta que nadie revisó no se integra al trabajo: la columna de verificación es obligatoria.</p>
       <div class="scroll" style="position:relative;min-width:0;max-width:100%"><table class="ed" style="min-width:1320px"><thead><tr><th>Fase</th><th>Fecha</th><th>Herramienta y versión</th><th>Tipo de cuenta</th><th>Prompts usados</th><th>Para qué la usó</th><th>Qué integró y qué descartó</th><th>Cómo la filtró y verificó</th><th>Nivel de uso</th><th><span class="sr">Acciones</span></th></tr></thead><tbody id="trzBody"></tbody></table></div>
       <div class="acc"><button class="btn" type="button" id="trzAdd">Agregar uso</button><button class="btn sec" type="button" id="trzEjemplo">Cargar un ejemplo</button></div>
+      <p class="nota" id="trzAviso" role="status" style="margin-top:8px">Desde cada paso del recorrido puede abrir esta tabla con la fase y la fecha ya marcadas.</p>
     </div>
 
     <div class="tj" style="margin-top:14px">
@@ -1277,6 +1279,12 @@ Reglas:
       <p class="nota">Guarde el texto exacto de cada prompt. Marque si es inicial, secundario o complementario, y de cuál deriva: con eso la Ruta dibuja su red de prompts.</p>
       <div class="scroll" style="position:relative;min-width:0;max-width:100%"><table class="ed" style="min-width:1180px"><thead><tr><th>Código</th><th>Tipo</th><th>Deriva de</th><th>Fase</th><th>Texto del prompt</th><th>Qué cambió y por qué</th><th><span class="sr">Acciones</span></th></tr></thead><tbody id="prmBody"></tbody></table></div>
       <div class="acc"><button class="btn" type="button" id="prmAdd">Agregar prompt</button></div>
+    </div>
+
+    <div class="tj" style="margin-top:14px">
+      <p class="rot">Línea de tiempo</p>
+      <h3 class="t">Qué usó, en qué fase y en qué periodo</h3>
+      <div id="trzLinea"></div>
     </div>
 
     <h3 style="margin:26px 0 8px">La red de prompts</h3>
@@ -1863,7 +1871,7 @@ $("#integralBtn").addEventListener("click",async()=>{
   ch.push(h2(d,"5. Declaración y trazabilidad del uso de IA"));
   if(TI&&!TI.vacio)ch.push(...TI.ch);else ch.push(para(d,"[FALTA: registre el uso de IA en “Declarar el uso de IA”. Si no usó IA, declárelo aquí.]"));
   save(await d.Packer.toBlob(docOf(d,ch,true)),`Informe_integral_proyecto_${today()}.docx`);
-  $("#briefEstado").textContent="Informe integral descargado con revisión de literatura y matriz.";
+  $("#briefEstado").textContent=(TI&&!TI.vacio)?"Informe integral descargado con revisión de literatura, matriz y declaración de uso de IA.":"Informe integral descargado. Falta la declaración de uso de IA: regístrela en “Declarar el uso de IA” o declare que no la usó.";
 });
 $("#copyEng").addEventListener("click",()=>copyText($("#copyEng"),$("#engPrompt").textContent));
 
