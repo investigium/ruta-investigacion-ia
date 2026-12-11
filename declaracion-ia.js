@@ -280,10 +280,10 @@
     ch.push(H2(pref ? pref + "7. Referencias de los modelos y fuentes" : "Referencias"));
     referencias().concat([
       "Committee on Publication Ethics [COPE]. (2023). Authorship and AI tools: COPE position statement. https://publicationethics.org/cope-position-statements/ai-author",
-      "Penabad-Camacho, L., Morera-Castro, M., & Penabad-Camacho, M. A. (2024). Guía para uso y reporte de inteligencia artificial en revistas científico-académicas. Revista Electrónica Educare, 28(S), 1-41. https://doi.org/10.15359/ree.28-S.19830",
-      "Penabad-Camacho, L., Penabad-Camacho, M. A., Mora-Campos, A., Cerdas-Vega, G., Morales-López, Y., Ulate-Segura, M., Méndez-Solano, A., Nova-Bustos, N., Vega-Solano, M. F., & Castro-Solano, M. M. (2024). Declaración de Heredia: Principios sobre el uso de inteligencia artificial en la edición científica. Revista Electrónica Educare, 28(S), 1-10. https://doi.org/10.15359/ree.28-S.19967",
-      "Perkins, M., Furze, L., Roe, J., & MacVaugh, J. (2024). The Artificial Intelligence Assessment Scale (AIAS): A framework for ethical integration of generative AI in educational assessment. Journal of University Teaching and Learning Practice, 21(6). https://doi.org/10.53761/q3azde36",
-      "Universidad de los Andes. (2024). Lineamientos para el uso de inteligencia artificial generativa (IAG) en la Universidad de los Andes."
+      "Penabad-Camacho, L., Morera-Castro, M. y Penabad-Camacho, M. A. (2024). Guía para uso y reporte de inteligencia artificial en revistas científico-académicas. Revista Electrónica Educare, 28(S), 1-41. https://doi.org/10.15359/ree.28-S.19830",
+      "Penabad-Camacho, L., Penabad-Camacho, M. A., Mora-Campos, A., Cerdas-Vega, G., Morales-López, Y., Ulate-Segura, M., Méndez-Solano, A., Nova-Bustos, N., Vega-Solano, M. F. y Castro-Solano, M. M. (2024). Declaración de Heredia: Principios sobre el uso de inteligencia artificial en la edición científica. Revista Electrónica Educare, 28(S), 1-10. https://doi.org/10.15359/ree.28-S.19967",
+      "Perkins, M., Furze, L., Roe, J. y MacVaugh, J. (2024). The Artificial Intelligence Assessment Scale (AIAS): A framework for ethical integration of generative AI in educational assessment. Journal of University Teaching and Learning Practice, 21(6). https://doi.org/10.53761/q3azde36",
+      "Universidad de los Andes. (2024). Lineamientos para el uso de inteligencia artificial generativa (IAG) en la Universidad de los Andes. https://secretariageneral.uniandes.edu.co/images/documents/lineamientos-uso-inteligencia-artificial-generativa-IAG-uniandes.pdf"
     ]).forEach(function (r) { ch.push(P(r, { s: 20, a: 80 })); });
 
     return { p1: p1, ch: ch, vacio: !U.length && !Pr.length };
