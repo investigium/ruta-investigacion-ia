@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com 'sha256-LT5KO7d+s8NGYQprSHq53b6pxcWc1qBD1CpTdDzxk3s=' 'sha256-asiMDaYN2pKGCLvqtBwqxQ/G3614QW2N49+/85Y68FI=' 'sha256-O/0dPlBoMTICQ4ucYHFVBswC6CFSUldQ+zwnIFDBsiU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.gstatic.com https://translate.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://www.gstatic.com https://www.google.com https://translate.google.com https://translate.googleapis.com https://fonts.gstatic.com; connect-src 'self' data: blob: https://api.crossref.org https://formsubmit.co https://abacus.jasoncameron.dev https://translate.googleapis.com https://translate-pa.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://cloud.umami.is https://gateway.umami.is; frame-src 'self' https://translate.google.com https://translate.googleapis.com; object-src 'none'; base-uri 'self'; form-action https://formsubmit.co">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com 'sha256-JgN8ess4sW0X1zr57PNuWl0+CF/e8PZuMujUvu4ankg=' 'sha256-iB4rzc6++UUqJgdIQpRPDR6TDsvTk/7iLLJWkUyK5c4=' 'sha256-O/0dPlBoMTICQ4ucYHFVBswC6CFSUldQ+zwnIFDBsiU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.gstatic.com https://translate.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://www.gstatic.com https://www.google.com https://translate.google.com https://translate.googleapis.com https://fonts.gstatic.com; connect-src 'self' data: blob: https://api.crossref.org https://formsubmit.co https://abacus.jasoncameron.dev https://translate.googleapis.com https://translate-pa.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://cloud.umami.is https://gateway.umami.is; frame-src 'self' https://translate.google.com https://translate.googleapis.com; object-src 'none'; base-uri 'self'; form-action https://formsubmit.co">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="4dc54185-777d-4341-b65d-beb87c32fab5" data-domains="investigium.github.io"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Integración de la IA en la investigación en ciencias sociales y humanas · Ruta de investigación+IA</title>
@@ -1359,7 +1359,7 @@ Reglas:
     <div class="tj" style="margin-top:14px">
       <p class="rot">Salida</p>
       <h3 class="t">Declaración y trazabilidad del uso de IA</h3>
-      <p>Un documento en Word cuya primera página es la declaración para firmar. Le siguen la tabla de trazabilidad por fase, el resumen por fase, la red de prompts, los compromisos, el anexo de prompts y las referencias de los modelos en APA. La misma tabla entra en el reporte de la revisión (Paso 2) y en la matriz de coherencia (Paso 1).</p>
+      <p>Un documento en Word cuya primera página es la declaración para firmar. Le siguen la tabla de trazabilidad por fase, el resumen por fase, la red de prompts, los compromisos, el anexo de prompts y las referencias de los modelos en APA. La misma tabla entra en el reporte de la revisión (Paso 3) y en el Word de la matriz de coherencia (Paso 2).</p>
       <div class="rej c2">
         <label class="campo">Nombre<input type="text" id="trzNombre" autocomplete="name"></label>
         <label class="campo">Programa<input type="text" id="trzPrograma"></label>
@@ -1746,7 +1746,7 @@ function faltas(){const f=[];if(!F(S.pregunta))f.push("Pregunta de la revisión"
   const ev=S.ev.filter(r=>F(r.autor));if(!ev.length)f.push("Tabla de evidencia");else{const sv=ev.filter(r=>!r.ver||r.ver.st!=="ok").length;if(sv)f.push(`${sv} estudio${sv>1?"s":""} sin DOI verificado`)}
   if(ev.length&&!S.cal.some(r=>F(r[0])&&F(r[4])))f.push("Valoración de la calidad de los estudios (paso 5)");if(!F(S.metodo))f.push("Método de síntesis");
   if(!F(S.sintesis))f.push("Párrafo de síntesis");else if(/\[SIN FUENTE\]/i.test(S.sintesis))f.push("Afirmaciones [SIN FUENTE] en la síntesis");if(!F(S.hueco))f.push("El vacío en una frase");
-  if(!S.ia.some(r=>F(r[0]))&&!((window.trazabilidadIA&&window.trazabilidadIA.datos().usos)||[]).some(r=>F(r[2])&&/^Paso [23] /.test(r[0])))f.push("Declaración de uso de IA");return f}
+  if(!S.ia.some(r=>F(r[0]))&&!((window.trazabilidadIA&&window.trazabilidadIA.datos().usos)||[]).some(r=>F(r[2])&&/^Paso 3 /.test(r[0])))f.push("Declaración de uso de IA");return f}
 function resumen(){const N=nums();const ev=S.ev.filter(r=>F(r.autor));const ok=ev.filter(r=>r.ver&&r.ver.st==="ok").length;const fl=faltas();
   const k=[["Búsquedas registradas",S.busq.filter(r=>F(r[0])&&F(r[1])&&F(r[4])).length],["Registros identificados",N.db+N.otras],["Incluidos (PRISMA)",N.inc],["Estudios en la tabla",ev.length],["DOI verificados",`${ok}/${ev.length}`],["Pendientes [FALTA]",fl.length]];
   $("#resumenRsl").innerHTML=k.map(([l,v],i)=>`<div class="tj${i%2?"":" azul"}"><p class="rot">${esc(l)}</p><div class="kpi">${esc(v)}</div></div>`).join("")}
@@ -1789,7 +1789,7 @@ async function buildReporte(){const d=window.docx;const N=nums();const nom=$("#r
   const Q=S.cq.filter(r=>r.some(F));if(Q.length){ch.push(new d.Paragraph({children:[new d.TextRun({text:"Confianza en los hallazgos (GRADE-CERQual)",bold:true,size:22})],spacing:{before:200,after:80}}));ch.push(table(d,[hdrRow(d,["Hallazgo","Estudios","Limitaciones","Coherencia","Adecuación","Pertinencia","Confianza"],16),...Q.map(r=>new d.TableRow({children:r.map(x=>cell(d,x||"—",{size:16}))}))]))}
   ch.push(h2(d,"8. Uso de inteligencia artificial"));
   const I=S.ia.filter(r=>r.some(F));ch.push(I.length?table(d,[hdrRow(d,["Herramienta","Versión","Fecha","Propósito"]),...I.map(r=>new d.TableRow({children:r.map(x=>cell(d,x||"—"))}))]):para(d,""));
-  const TB=((window.trazabilidadIA&&window.trazabilidadIA.datos().usos)||[]).filter(r=>F(r[2])&&/^Paso [23] /.test(r[0]));if(TB.length){ch.push(new d.Paragraph({children:[new d.TextRun({text:"Trazabilidad del uso de IA en la revisión",bold:true,size:22})],spacing:{before:160,after:80}}));ch.push(table(d,[hdrRow(d,["Fase","Fecha","Herramienta y versión","Prompts","Para qué","Qué integró y qué descartó","Cómo la filtró y verificó","Nivel"],16),...TB.map(r=>new d.TableRow({children:[r[0],r[1],r[2],r[4],r[5],r[6],r[7],r[8]].map(x=>cell(d,x||"—",{size:16}))}))]))}
+  const TB=((window.trazabilidadIA&&window.trazabilidadIA.datos().usos)||[]).filter(r=>F(r[2])&&/^Paso 3 /.test(r[0]));if(TB.length){ch.push(new d.Paragraph({children:[new d.TextRun({text:"Trazabilidad del uso de IA en la revisión",bold:true,size:22})],spacing:{before:160,after:80}}));ch.push(table(d,[hdrRow(d,["Fase","Fecha","Herramienta y versión","Prompts","Para qué","Qué integró y qué descartó","Cómo la filtró y verificó","Nivel"],16),...TB.map(r=>new d.TableRow({children:[r[0],r[1],r[2],r[4],r[5],r[6],r[7],r[8]].map(x=>cell(d,x||"—",{size:16}))}))]))}
   ch.push(new d.Paragraph({children:[new d.TextRun({text:"Todas las decisiones de inclusión, extracción y síntesis fueron revisadas por el autor. La IA se usó como segundo revisor.",italics:true,size:20,color:"4B5563"})],spacing:{before:120}}));
   ch.push(h2(d,"9. Cambios al protocolo"));ch.push(F(S.cambios)?para(d,S.cambios):new d.Paragraph({text:"Sin cambios registrados."}));
   const fl=faltas();if(fl.length){ch.push(h2(d,"Lista de tareas ([FALTA])"));fl.forEach(f=>ch.push(new d.Paragraph({text:f,bullet:{level:0}})))}
@@ -1836,7 +1836,7 @@ $("#integralBtn").addEventListener("click",async()=>{
   const TI=window.trazabilidadIA?window.trazabilidadIA.partes(d,"5."):null;
   if(TI&&!TI.vacio)ch.push(...TI.p1,new d.Paragraph({children:[new d.PageBreak()]}));
   // 1. Revisión de literatura (Paso 3)
-  ch.push(h2(d,"1. Revisión de literatura (Paso 2)"));
+  ch.push(h2(d,"1. Revisión de literatura (Paso 3)"));
   const N=nums();
   ch.push(kv(d,[["Tipo de revisión",S.tipo],["Pregunta de revisión",S.pregunta],["Registros PRISMA",`${N.db+N.otras} identificados · ${N.cr} cribados · ${N.inc} incluidos`],["Síntesis",S.sintesis],["Vacío identificado",S.hueco],["Decisión sobre el vacío",S.huecoDec]]));
   const B=(S.busq||[]).filter(r=>r.some(F));
@@ -1844,7 +1844,7 @@ $("#integralBtn").addEventListener("click",async()=>{
   const E=(S.ev||[]).filter(r=>EVC.some(([k])=>F(r[k])));
   if(E.length){ch.push(new d.Paragraph({children:[new d.TextRun({text:"Fuentes seleccionadas (tabla de evidencia)",bold:true,size:22})],spacing:{before:160,after:80}}));ch.push(table(d,[hdrRow(d,EVC.map(c=>c[1]),16),...E.map(r=>new d.TableRow({children:EVC.map(([k])=>cell(d,r[k]||"—",{size:16}))}))]))}
   // 2. Matriz de coherencia (Pasos 2 y 4)
-  ch.push(h2(d,"2. Objeto, pregunta, objetivos y matriz de coherencia (Paso 1)"));
+  ch.push(h2(d,"2. Objeto, pregunta, objetivos y matriz de coherencia (Pasos 2 y 4)"));
   ch.push(kv(d,[["Objeto de estudio",M.objeto],["Categorías o conceptos",M.categorias],["Pregunta de investigación",M.pregunta],["Objetivo general",M.og],["Población / selección",M.poblacion],["Ruta metodológica",[M.paradigma,M.enfoque,M.tipoest,M.metodo,M.diseno,M.analisis].filter(F).join(" · ")],["Consideraciones éticas",M.etica],["Referencias metodológicas",M.refs]]));
   const oes=(M.oes||[]).filter(o=>o&&(F(o.t)||F(o.tec)||F(o.ins)));
   if(oes.length){ch.push(new d.Paragraph({children:[new d.TextRun({text:"Objetivos específicos, técnicas e instrumentos",bold:true,size:22})],spacing:{before:160,after:80}}));ch.push(table(d,[hdrRow(d,["#","Objetivo específico","Técnica","Instrumento"],16),...oes.map((o,i)=>new d.TableRow({children:[cell(d,String(i+1),{size:16}),cell(d,o.t||"—",{size:16}),cell(d,o.tec||"—",{size:16}),cell(d,o.ins||"—",{size:16})]}))]))}
@@ -1852,12 +1852,12 @@ $("#integralBtn").addEventListener("click",async()=>{
   // 3. Cronograma y Presupuesto (Pasos 5a y 5b)
   const acts=Array.isArray(CR.acts)?CR.acts:[];const items=Array.isArray(PR.items)?PR.items:[];
   if(acts.length||items.length){
-    ch.push(h2(d,"3. Cronograma y presupuesto MinCiencias (Pasos 4a y 4b)"));
+    ch.push(h2(d,"3. Cronograma y presupuesto MinCiencias (Pasos 5a y 5b)"));
     if(acts.length)ch.push(table(d,[hdrRow(d,["Actividad","Responsable","Inicio","Duración (meses)","Producto"],16),...acts.map(a=>new d.TableRow({children:[cell(d,a.nombre||"—",{size:16}),cell(d,a.resp||"—",{size:16}),cell(d,"Mes "+a.ini,{size:16}),cell(d,String(a.dur||1),{size:16}),cell(d,a.prod||"—",{size:16})]}))]));
     if(items.length){const tot=items.reduce((s,it)=>s+(+it.cant||0)*(+it.vu||0),0);ch.push(new d.Paragraph({children:[new d.TextRun({text:`Presupuesto: ${items.length} rubros · Total estimado: $${tot.toLocaleString("es-CO")} COP`,bold:true,size:22})],spacing:{before:160,after:80}}))}
   }
   // 4. Brief ejecutivo (Paso 6)
-  ch.push(h2(d,"4. Síntesis ejecutiva (Paso 5)"));
+  ch.push(h2(d,"4. Síntesis ejecutiva (Paso 6)"));
   BRIEF.forEach(([k,l])=>{ch.push(new d.Paragraph({children:[new d.TextRun({text:l,bold:true,size:22,color:"1B44CC"})],spacing:{before:140,after:60}}));ch.push(para(d,(bst[k]||"").trim()))});
   // 5. Declaración y trazabilidad del uso de IA
   ch.push(h2(d,"5. Declaración y trazabilidad del uso de IA"));
@@ -2202,8 +2202,8 @@ try{
 (function(){
   var pv=document.querySelector('#inicio .pv'),ap=pv&&pv.querySelector('[data-p="apoyo"]');if(!ap)return;
   var esc=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
-  var IC={sistema:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',entradas:'<path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>',salidas:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/>',reglas:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'};
-  var MAS={sistema:'Vea en un escritorio de ejemplo qué guarda cada una de las seis carpetas y cómo nombrar los archivos para que usted, su director y la IA encuentren todo.',entradas:'Reúna los documentos de una entrega en un paquete .zip, listo para enviarlo a su director o subirlo a la plataforma.',salidas:'Descargue formatos en Word para el protocolo, el brief del proyecto y otros documentos de trabajo.',reglas:'Reglas de autoría, verificación de fuentes y privacidad para trabajar con la IA sin perder el rigor ni la voz propia.'};
+  var IC={sistema:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',entradas:'<path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>',salidas:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/>',reglas:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>','declaracion-ia':'<path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h4"/><path d="M13 18l2 2 4-4"/>'};
+  var MAS={sistema:'Vea en un escritorio de ejemplo qué guarda cada una de las seis carpetas y cómo nombrar los archivos para que usted, su director y la IA encuentren todo.',entradas:'Reúna los documentos de una entrega en un paquete .zip, listo para enviarlo a su director o subirlo a la plataforma.',salidas:'Descargue formatos en Word para el protocolo, el brief del proyecto y otros documentos de trabajo.',reglas:'Reglas de autoría, verificación de fuentes y privacidad para trabajar con la IA sin perder el rigor ni la voz propia.','declaracion-ia':'Registre qué IA usó en cada fase, con qué prompts y cómo verificó las respuestas. La Ruta arma la declaración para firmar y la tabla de trazabilidad, y las incluye en el informe integral del proyecto.'};
   var links=[].slice.call(ap.querySelectorAll('.pv-tools a')),pie=ap.querySelector('.pv-tools-pie');
   if(!links.length)return;
   var items=links.map(function(a){var id=(a.getAttribute('href')||'').replace('#','');var b=a.querySelector('b'),sp=a.querySelector('span');return{id:id,href:a.getAttribute('href'),t:b?b.textContent:a.textContent,d:sp?sp.textContent:'',m:MAS[id]||''}});

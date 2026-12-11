@@ -6,7 +6,7 @@
 (function () {
   "use strict";
   var K = "ruta-ia-trazabilidad", VERSION = 2;
-  var FASES = ["", "Paso 0 · Prompts y agentes", "Paso 1 · Matriz de coherencia", "Paso 2 · Revisión de literatura", "Paso 3 · Mapa de la literatura", "Paso 4 · Cronograma y presupuesto", "Paso 5 · Resumen del proyecto", "Paso 6 · Evaluación de coherencia", "Recolección de datos", "Análisis de datos", "Escritura y revisión"];
+  var FASES = ["", "Paso 0 · Prompts y agentes", "Paso 1 · Preparar el proyecto e idea inicial", "Paso 2 · Matriz de coherencia", "Paso 3 · Revisión de literatura", "Paso 4 · Ajustar la matriz con el mapa", "Paso 5a · Cronograma", "Paso 5b · Presupuesto", "Paso 6 · Resumen del proyecto", "Paso 7 · Evaluación de coherencia", "Recolección de datos", "Análisis de datos", "Escritura y revisión"];
   var CUENTAS = ["", "Institucional", "De pago personal", "Gratuita", "Modelo local"];
   var NIVELES = ["", "1 · Sin IA", "2 · Ideas y estructura", "3 · Editar y mejorar", "4 · Completar partes con revisión humana", "5 · Uso pleno"];
   var TIPOS = ["", "Inicial", "Secundario · enriquecer", "Secundario · ampliar", "Secundario · refinar", "Secundario · aclarar", "Complementario · redacción y ortografía", "Complementario · citación y formato", "Complementario · traducción", "Complementario · otro"];
@@ -68,7 +68,7 @@
 
   $("#trzEjemplo").onclick = function () {
     if (usosLlenos().length && !confirm("El ejemplo reemplaza lo que ha registrado. ¿Continuar?")) return;
-    var P1 = FASES[2], P2 = FASES[3], P5 = FASES[6];
+    var P1 = FASES[3], P2 = FASES[4], P5 = FASES[8];
     S.usos = [
       [P1, "2026-11-12", "Claude · Opus", "De pago personal", "P-01, P-01.1", "Ordenar la idea inicial en un problema con población y contexto", "Integré la delimitación del contexto; descarté la pregunta que propuso", "Conversado con el director", NIVELES[2]],
       [P1, "2026-11-19", "ChatGPT · GPT-5", "Institucional", "P-07, P-07.1, P-07.2", "Revisar la coherencia entre pregunta, objetivos y técnicas", "Integré dos de cinco técnicas; descarté el grupo focal", "Rúbrica de coherencia de la Ruta", NIVELES[3]],
@@ -167,7 +167,7 @@
     var fases = uniq(U.map(function (r) { return r[0]; }));
     var porFase = fases.map(function (f) {
       var t = uniq(U.filter(function (r) { return r[0] === f; }).map(function (r) { return minus((r[5] || "").trim().replace(/\.$/, "")); }));
-      return minus(f.replace(/^Paso \d+ · /, "")) + (t.length ? " (" + lista(t) + ")" : "");
+      return minus(f.replace(/^Paso \d+[ab]? · /, "")) + (t.length ? " (" + lista(t) + ")" : "");
     });
     var nivMax = U.map(function (r) { return NIVELES.indexOf(r[8]); }).reduce(function (a, b) { return Math.max(a, b); }, 0);
     var verif = uniq(U.map(function (r) { return minus((r[7] || "").trim().replace(/\.$/, "")); }));
@@ -230,7 +230,7 @@
       P("1. Nivel y tipo de uso", { b: true, a: 60 }),
       P(nivMax ? "El nivel de uso más alto fue el " + NIVELES[nivMax].toLowerCase().replace(" · ", ", ") + ", según la escala de Perkins et al. (2024)." : "[FALTA: nivel de uso]", { ind: 360 }),
       P("2. Propósito y fases", { b: true, a: 60 }),
-      P(fases.length ? "La IA se usó en " + lista(fases.map(function (f) { return minus(f.replace(/^Paso \d+ · /, "")); })) + ". El detalle de cada uso está en la tabla de trazabilidad." : "[FALTA: fases]", { ind: 360 }),
+      P(fases.length ? "La IA se usó en " + lista(fases.map(function (f) { return minus(f.replace(/^Paso \d+[ab]? · /, "")); })) + ". El detalle de cada uso está en la tabla de trazabilidad." : "[FALTA: fases]", { ind: 360 }),
       P("3. Herramientas y documentación", { b: true, a: 60 }),
       P("Modelos: " + (herr.length ? lista(herr) : "[FALTA]") + ". Los prompts se registraron con código, tipo y origen; su texto completo y su red de relaciones están en el anexo A.", { ind: 360 }),
       P("Financiamiento de terceros: " + (F(S.financiamiento) ? S.financiamiento : "ninguno") + ".", { ind: 360 }),
@@ -314,7 +314,7 @@
     addIa.parentNode.appendChild(bt);
     bt.onclick = function () {
       var R; try { R = JSON.parse(localStorage.getItem("ruta-ia-rsl-v1") || "{}"); } catch (e) { R = {}; }
-      var I = (R.ia || []).filter(function (r) { return F(r[0]); }), fase = FASES[3], n = 0;
+      var I = (R.ia || []).filter(function (r) { return F(r[0]); }), fase = FASES[4], n = 0;
       if (!I.length) { bt.textContent = "La tabla está vacía"; setTimeout(function () { bt.textContent = "Pasar a la bitácora de IA"; }, 1800); return; }
       S.usos = S.usos.filter(function (u) { return F(u[2]); });
       I.forEach(function (r) {
